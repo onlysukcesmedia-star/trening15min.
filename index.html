@@ -1,0 +1,4019 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Program LoveBody 15 | Pokochaj Swoje Ciało Po 40-tce</title>
+    
+    <!-- Google Fonts: Sora (Treść i UI) & Maven Pro (Nagłówki) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Maven+Pro:wght@400;500;600;700;800&family=Sora:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* === SYSTEM PROJEKTOWY & ZMIENNE CSS === */
+        :root {
+            --font-primary: 'Sora', sans-serif;
+            --font-heading: 'Maven Pro', sans-serif;
+            
+            /* Paleta Kolorów */
+            --bg-white: #ffffff;
+            --bg-light: #f9fafb;
+            --color-gold: #c5a880;
+            --color-gold-dark: #b09168;
+            --color-gold-light: #ebd6b7;
+            --color-pink: #f5cbdc;
+            --color-pink-deep: #e29ab0;
+            --color-pink-soft: #fde9f1;
+            --color-charcoal: #111111;
+            --color-grey-dark: #4b5563;
+            --color-grey-medium: #9ca3af;
+            --color-grey-light: #f3f4f6;
+            --color-green: #31a24c;
+            
+            /* Glassmorphism tokeny */
+            --glass-bg: rgba(255, 255, 255, 0.45);
+            --glass-border: rgba(255, 255, 255, 0.6);
+            --glass-shadow: 0 8px 32px 0 rgba(197, 168, 128, 0.08);
+            --glass-shadow-hover: 0 12px 40px 0 rgba(197, 168, 128, 0.15);
+            --glass-blur: blur(14px);
+            
+            /* Wymiary i zaokrąglenia */
+            --radius-sm: 8px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --radius-xl: 32px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* === RESET & PODSTAWOWE STYLE === */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--font-primary);
+            background:
+                radial-gradient(circle at top left, rgba(245, 203, 220, 0.7), transparent 30%),
+                radial-gradient(circle at bottom right, rgba(254, 224, 238, 0.8), transparent 30%),
+                #fdf3f7;
+            color: var(--color-charcoal);
+            line-height: 1.65;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* === DYNAMICZNE ELEMENTY TŁA (ORANGE/GOLD BLOBS) === */
+        .bg-blobs {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.15;
+            mix-blend-mode: multiply;
+            animation: floatBlob 25s infinite alternate ease-in-out;
+        }
+
+        .blob-1 {
+            width: 500px;
+            height: 500px;
+            background: var(--color-gold-light);
+            top: -100px;
+            right: -100px;
+        }
+
+        .blob-2 {
+            width: 400px;
+            height: 400px;
+            background: #e5e7eb;
+            top: 30%;
+            left: -150px;
+            animation-delay: -5s;
+        }
+
+        .blob-3 {
+            width: 600px;
+            height: 600px;
+            background: var(--color-gold);
+            bottom: 10%;
+            right: -200px;
+            animation-delay: -10s;
+        }
+
+        @keyframes floatBlob {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(40px, -60px) scale(1.1); }
+            100% { transform: translate(-20px, 20px) scale(0.95); }
+        }
+
+        /* === TYPOGRAFIA === */
+        h1, h2, h3, h4 {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: var(--color-charcoal);
+        }
+
+        h1 {
+            font-size: clamp(2.2rem, 6vw, 3.8rem);
+            line-height: 1.15;
+            margin-bottom: 1.5rem;
+        }
+
+        h2 {
+            font-size: clamp(1.8rem, 4.5vw, 2.6rem);
+            line-height: 1.25;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        h3 {
+            font-size: clamp(1.3rem, 3vw, 1.8rem);
+            line-height: 1.3;
+            margin-bottom: 0.75rem;
+        }
+
+        p {
+            font-size: clamp(0.95rem, 2vw, 1.05rem);
+            color: var(--color-grey-dark);
+            margin-bottom: 1rem;
+        }
+
+        .highlight-text {
+            color: var(--color-gold-dark);
+            font-weight: 700;
+        }
+
+        /* === PRZYCISKI I AKCENTY (CTA) === */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.1rem 2.2rem;
+            font-family: var(--font-primary);
+            font-weight: 700;
+            font-size: 1.05rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            text-decoration: none;
+            border-radius: var(--radius-lg);
+            cursor: pointer;
+            transition: var(--transition);
+            width: 100%;
+            text-align: center;
+            border: none;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #f4b7c9 0%, #d96b96 100%);
+            color: #2c1d23;
+            border: 1px solid rgba(118, 60, 82, 0.12);
+            box-shadow: 0 12px 24px rgba(217, 107, 150, 0.18);
+            animation: softPulse 2.2s ease-in-out infinite;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.01);
+            box-shadow: 0 16px 30px rgba(217, 107, 150, 0.24);
+            background: linear-gradient(135deg, #f6c5d4 0%, #df7aa4 100%);
+        }
+
+        @keyframes softPulse {
+            0%, 100% {
+                box-shadow: 0 10px 22px rgba(217, 107, 150, 0.14);
+                filter: saturate(1);
+            }
+            50% {
+                box-shadow: 0 14px 28px rgba(217, 107, 150, 0.24);
+                filter: saturate(1.08);
+            }
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, var(--color-gold) 0%, var(--color-gold-dark) 100%);
+            color: var(--color-charcoal);
+            font-weight: 800;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(197, 168, 128, 0.35);
+            background: linear-gradient(135deg, var(--color-gold-light) 0%, var(--color-gold) 100%);
+        }
+
+        /* Green CTA variant used for hero */
+        .btn-cta-green {
+            background: linear-gradient(135deg, var(--color-green) 0%, #22863a 100%);
+            color: var(--bg-white);
+            font-weight: 800;
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .btn-cta-green:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(17, 122, 58, 0.22);
+            background: linear-gradient(135deg, #2fb055 0%, #1f7a36 100%);
+        }
+
+        .badge-premium {
+            display: inline-flex;
+            align-items: center;
+            background: rgba(197, 168, 128, 0.12);
+            color: var(--color-gold-dark);
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(197, 168, 128, 0.25);
+        }
+
+        /* === KLASY GLASSMORPHISM === */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            box-shadow: var(--glass-shadow);
+            transition: var(--transition);
+        }
+
+        .glass-card:hover {
+            box-shadow: var(--glass-shadow-hover);
+        }
+
+        /* === SEKCJE UKŁADU === */
+        section {
+            padding: 5rem 1.5rem;
+            position: relative;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* === FLOATING NAVIGATION / HEADER === */
+        header {
+            position: fixed;
+            top: 1.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 3rem);
+            max-width: 1200px;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.8rem 1.8rem;
+            border-radius: 50px;
+            background: rgba(255, 255, 255, 0.65);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);
+            transition: var(--transition);
+        }
+
+        header.scrolled {
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+            top: 0.8rem;
+        }
+
+        /* Messenger Logo Style (Koło z zieloną kropką i pulsem) */
+        .messenger-avatar-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .avatar-wrapper {
+            position: relative;
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            padding: 2px;
+            background: linear-gradient(135deg, var(--color-gold) 0%, var(--color-charcoal) 100%);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .avatar-img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--bg-white);
+        }
+
+        /* Aktywny Messenger Dot z Pulsem */
+        .active-dot {
+            position: absolute;
+            bottom: 0px;
+            right: 0px;
+            width: 13px;
+            height: 13px;
+            background-color: var(--color-green);
+            border-radius: 50%;
+            border: 2px solid var(--bg-white);
+        }
+
+        .active-dot::after {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            width: 13px;
+            height: 13px;
+            border-radius: 50%;
+            border: 2px solid var(--color-green);
+            animation: greenPulse 1.8s infinite ease-in-out;
+            pointer-events: none;
+        }
+
+        @keyframes greenPulse {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(2.2);
+                opacity: 0;
+            }
+        }
+
+        .profile-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .profile-name {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--color-charcoal);
+            line-height: 1.2;
+        }
+
+        .profile-status {
+            font-size: 0.72rem;
+            color: var(--color-grey-dark);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .header-btn {
+            padding: 0.6rem 1.2rem;
+            font-size: 0.8rem;
+            border-radius: 50px;
+            font-family: var(--font-primary);
+            font-weight: 700;
+            text-decoration: none;
+            background: var(--color-charcoal);
+            color: var(--bg-white);
+            transition: var(--transition);
+        }
+
+        .header-btn:hover {
+            background: var(--color-gold);
+            color: var(--color-charcoal);
+        }
+
+        /* === SEKCJA HERO (ABOVE THE FOLD) === */
+        #hero {
+            position: relative;
+            padding-top: 3.25rem;
+            padding-bottom: 1rem;
+            min-height: auto;
+            display: flex;
+            align-items: center;
+            background: #f5f5f5;
+            color: var(--color-charcoal);
+            overflow: hidden;
+        }
+
+        #hero .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .header-nav {
+            display: flex;
+            align-items: center;
+            gap: 1.8rem;
+        }
+
+        .header-nav a {
+            color: #1b1b1b;
+            text-decoration: none;
+            font-size: 0.74rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        .header-btn {
+            background: #ce2c5f;
+            color: #fff;
+            border-radius: 999px;
+            padding: 0.7rem 1.4rem;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .hero-layout {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            gap: 0.8rem;
+        }
+
+        .hero-text-content {
+            z-index: 2;
+            text-align: center;
+            margin: 0 auto;
+            max-width: 980px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            margin-bottom: 1rem;
+            padding: 0.45rem 1.1rem;
+            border-radius: 999px;
+            background: rgba(193, 47, 95, 0.12);
+            color: #b52c58;
+            font-size: 0.68rem;
+            font-weight: 800;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+        }
+
+        .hero-meta-title {
+            font-size: clamp(1.25rem, 2vw, 1.65rem);
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 0.75rem;
+            letter-spacing: -0.02em;
+            line-height: 1.35;
+        }
+
+        .hero-heading {
+            margin: 0 0 1.5rem;
+            text-align: center;
+            color: var(--color-charcoal);
+            font-size: clamp(2.15rem, 5vw, 4.35rem);
+            line-height: 1.05;
+            letter-spacing: -0.035em;
+            font-weight: 600;
+            max-width: 980px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-heading .hero-heading-accent {
+            display: inline-block;
+            position: relative;
+            color: #d98ca8;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .hero-heading .hero-heading-accent::after {
+            content: "";
+            position: absolute;
+            left: 0.08em;
+            right: 0.08em;
+            bottom: -0.08em;
+            height: 0.12em;
+            background: #111111;
+            border-radius: 999px;
+            transform: rotate(-2deg);
+        }
+
+        .hero-heading .hero-heading-confidence {
+            display: block;
+            margin-top: 0.18em;
+            font-weight: 800;
+            color: #242021;
+        }
+
+        @media (max-width: 600px) {
+            .section-header {
+                width: 100%;
+            }
+
+            .section-header h3 {
+                width: 100%;
+                max-width: 100%;
+                font-size: clamp(1.35rem, 6vw, 1.8rem) !important;
+                line-height: 1.15 !important;
+                overflow-wrap: anywhere;
+            }
+
+            .section-header > div {
+                width: 100%;
+            }
+
+            .section-header > div img {
+                width: 100% !important;
+                max-width: 100% !important;
+            }
+
+            .hero-heading {
+                font-size: clamp(1.55rem, 6vw, 2rem);
+                line-height: 1.12;
+                letter-spacing: -0.025em;
+                max-width: 100%;
+                margin-bottom: 1.45rem;
+            }
+
+            .hero-heading br {
+                display: block;
+            }
+        }
+
+        .hero-heading .highlight-accent {
+            display: inline-block;
+            background: linear-gradient(135deg, rgba(255,255,255,0.82) 0%, rgba(255,255,255,0.25) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: rgba(255,255,255,0.9);
+        }
+
+        .hero-subtext {
+            max-width: 860px;
+            font-size: clamp(1.8rem, 2.8vw, 2.8rem);
+            color: #413c3b;
+            line-height: 1.45;
+            margin: 0 auto 1.5rem;
+            text-align: center;
+            font-weight: 400;
+        }
+
+        .hero-subtext span {
+            display: inline-block;
+            margin-top: 0.4rem;
+            font-weight: 500;
+        }
+
+        .hero-watermark {
+            display: none;
+        }
+
+        .hero-collage {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            max-width: 980px;
+            height: clamp(280px, 36vw, 520px);
+            margin: 0 auto;
+            padding: 0;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .hero-collage img {
+            display: block;
+            width: auto;
+            max-width: 100%;
+            height: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            object-position: center center;
+            border-radius: 20px;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.08);
+            background: #f8f3f4;
+            margin: 0 auto;
+        }
+
+        img.hero-main-image {
+            display: block !important;
+            width: auto !important;
+            max-width: 100% !important;
+            height: 100% !important;
+            max-height: 100% !important;
+            object-fit: contain !important;
+            object-position: center center !important;
+            margin: 0 auto !important;
+            border-radius: 20px !important;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.08) !important;
+        }
+
+        .device-top-left { grid-column: 1; grid-row: 1; }
+        .device-center {
+            grid-column: 2;
+            grid-row: 1 / span 2;
+            min-height: 420px;
+        }
+        .device-center img {
+            object-fit: contain;
+            object-position: center;
+        }
+        .device-top-right { grid-column: 3; grid-row: 1; }
+        .device-bottom-left { grid-column: 1; grid-row: 2; }
+        .device-bottom-right { grid-column: 3; grid-row: 2; }
+
+        .btn-cta-white {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem 2.2rem;
+            background: #f4dfe6;
+            color: #1d1d1d;
+            border: none;
+            border-radius: 999px;
+            font-size: 1.05rem;
+            font-weight: 800;
+            letter-spacing: 0.02em;
+            text-decoration: none;
+            transition: var(--transition);
+            box-shadow: 0 12px 22px rgba(0,0,0,0.08);
+        }
+
+        .btn-cta-white:hover {
+            background: #fff;
+            color: #b7224f;
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 900px) {
+            #hero {
+                min-height: auto;
+                padding-top: 7rem;
+            }
+
+            .hero-layout {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+                min-height: auto;
+            }
+
+            .hero-text-content {
+                text-align: center;
+                width: 100%;
+                max-width: 100%;
+                padding-left: 1rem;
+                padding-right: 1rem;
+            }
+
+            .hero-heading, .hero-subtext {
+                text-align: center;
+            }
+
+            .hero-watermark {
+                display: none;
+            }
+
+            .hero-collage {
+                min-height: 280px;
+                height: clamp(350px, 80vw, 520px);
+                overflow-x: hidden;
+                overflow-y: hidden;
+            }
+
+            .hero-collage .hero-main-image {
+                width: 100% !important;
+                height: auto !important;
+                max-width: 100% !important;
+                max-height: 100% !important;
+                object-fit: contain !important;
+            }
+
+            .header-nav {
+                display: none;
+            }
+
+        }
+
+        .hero-subtext {
+            font-size: clamp(1.05rem, 2.5vw, 1.25rem);
+            margin-bottom: 2rem;
+            color: var(--color-grey-dark);
+            font-weight: 400;
+            text-align: center;
+        }
+
+        /* Kolaż zdjęciowy - GRID 5 Obrazów */
+        .collage-container {
+            position: relative;
+            width: 100%;
+        }
+
+        /* Mobile-first: stack images so całość jest widoczna on phones */
+        .collage-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            grid-auto-rows: auto;
+            gap: 12px;
+            width: 100%;
+            margin-bottom: 2rem;
+        }
+
+        .collage-item {
+            position: relative;
+            border-radius: calc(var(--radius-md) + 4px);
+            overflow: hidden;
+            box-shadow: 0 6px 24px rgba(0,0,0,0.08);
+            border: 1px solid rgba(255,255,255,0.6);
+            background: var(--glass-bg);
+            transition: var(--transition);
+            aspect-ratio: 3 / 4; /* enforce 3:4 tiles (mobile-first) */
+        }
+
+        .collage-item:hover {
+            transform: scale(1.03) translateY(-4px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+            z-index: 10;
+        }
+
+        .collage-img {
+            width: 100%;
+            height: auto; /* allow full image height on mobile */
+            object-fit: contain; /* show whole image by default on mobile */
+            display: block;
+            background: transparent;
+        }
+
+        /* center stack specifics */
+        .img-center-large .center-stack { display: flex; flex-direction: column; gap: 12px; padding: 6px; }
+        .img-center-large .center-top, .img-center-large .center-bottom { width: 100%; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 12px; }
+        .img-center-large .center-top .collage-img, .img-center-large .center-bottom .collage-img { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+        /* New hero device-style collage overrides (mobile-first) */
+        .hero-collage {
+            display: flex;
+            flex-direction: row;
+            gap: 12px;
+            align-items: center;
+            width: 100%;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+            padding: 0 0 8px;
+        }
+        .hero-collage::-webkit-scrollbar { display: none; }
+        .device {
+            flex: 0 0 82vw;
+            width: 82vw;
+            height: 260px;
+            min-height: 260px;
+            border-radius: 20px;
+            overflow: hidden;
+            border: none;
+            background: transparent;
+            aspect-ratio: 3 / 4;
+            box-shadow: 0 10px 22px rgba(0,0,0,0.06);
+        }
+        .device img {
+            display:block;
+            width:100%;
+            height:100%;
+            object-fit:cover;
+            transition: transform 360ms cubic-bezier(0.2,0,0.2,1);
+            will-change: transform;
+            transform: translateZ(0);
+        }
+        .device:hover img { transform: scale(1.03); }
+
+        @media (min-width: 992px) {
+            /* Desktop: 3-column layout where left and right columns are stacked (two rows)
+               and center column contains one tall image that stretches the full container height. */
+            .hero-collage {
+                display: grid;
+                grid-template-columns: 1fr 1fr 1fr;
+                grid-template-rows: 1fr 1fr;
+                gap: 24px;
+                align-items: start;
+                height: min(80vh, 720px);
+                overflow: visible;
+                padding: 0;
+            }
+            .device {
+                position: relative;
+                width: 100%;
+                height: 100%;
+                border-radius: 18px;
+                border: none;
+                overflow: hidden;
+                background: transparent;
+                flex: none;
+                box-shadow: none;
+            }
+            .device-1 { grid-column: 1 / 2; grid-row: 1 / 2; }
+            .device-4 { grid-column: 1 / 2; grid-row: 2 / 3; }
+            .device-2 { grid-column: 2 / 3; grid-row: 1 / 3; }
+            .device-3 { grid-column: 3 / 4; grid-row: 1 / 2; }
+            .device-5 { grid-column: 3 / 4; grid-row: 2 / 3; }
+
+            .device img { width:100%; height:100%; display:block; transition: transform 360ms cubic-bezier(0.2,0,0.2,1); will-change: transform; transform: translateZ(0); }
+            .device:hover img { transform: scale(1.03); }
+            .device-2 img { object-fit: contain; object-position: center; width: auto; height: 100%; max-width: 100%; display: block; margin: 0 auto; }
+            .device-1 img, .device-3 img, .device-4 img, .device-5 img { object-fit: contain; }
+        }
+
+        /* Pozycjonowanie obrazów w siatce (zgodne z Mobile First i układem z opisu) */
+        .img-top-left {
+            grid-column: 1 / 5;
+            grid-row: 1 / 4;
+        }
+
+        .img-bottom-left {
+            grid-column: 1 / 5;
+            grid-row: 4 / 7;
+        }
+
+        .img-center-large {
+            grid-column: 5 / 9;
+            grid-row: 1 / 7;
+            border: 3px solid var(--color-gold-light);
+            box-shadow: var(--glass-shadow-hover);
+        }
+
+        .img-top-right {
+            grid-column: 9 / 13;
+            grid-row: 1 / 4;
+        }
+
+        .img-bottom-right {
+            grid-column: 9 / 13;
+            grid-row: 4 / 7;
+        }
+
+        /* Listy punktów w sekcji Hero */
+        .features-list {
+            list-style: none;
+            margin-top: 2rem;
+            margin-bottom: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+            align-items: flex-start;
+            text-align: left;
+            max-width: fit-content;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .features-list li {
+            display: flex;
+            align-items: center; /* vertically center icon + text */
+            gap: 12px;
+            font-size: clamp(0.95rem, 2vw, 1.1rem);
+            font-weight: 500;
+            justify-content: center; /* center horizontally */
+        }
+
+        .features-list li span.icon {
+            flex-shrink: 0;
+            margin-top: 0;
+        }
+
+        /* Tag line z obiekcjami */
+
+        .objections-bar {
+            display: flex;
+            gap: 0.8rem;
+            margin: 2rem 0;
+            padding: 0.6rem 0.8rem;
+            border-radius: var(--radius-md);
+            background: rgba(255, 255, 255, 0.0);
+            border: none;
+            justify-content: center; /* center badges */
+            align-items: center;
+            overflow-x: auto; /* allow horizontal scroll on narrow screens */
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .objections-bar::-webkit-scrollbar { height: 6px; }
+        .objections-bar::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.08); border-radius: 6px; }
+
+        .objection-item {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #fff;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(180deg, #ef4444 0%, #dc2626 100%);
+            padding: 0.55rem 1rem;
+            border-radius: 12px;
+            border: 1px solid rgba(0,0,0,0.06);
+            box-shadow: 0 8px 18px rgba(220, 38, 38, 0.12);
+            white-space: nowrap;
+        }
+
+        /* .objection-accent removed — green inline message deleted per request */
+
+        /* === SEKCJA NR 1: O PROGRAMIE === */
+        #about-program {
+            background-color: var(--bg-light);
+        }
+
+        .section-header {
+            max-width: 700px;
+            margin: 0 auto 3rem auto;
+            text-align: center;
+        }
+
+        /* Zamaszysta czerwona kreska pod nagłówkiem sekcji */
+        .section-header h2.highlight-stroke {
+            display: inline-block;
+            position: relative;
+            padding-bottom: 0.8rem;
+            line-height: 1.05;
+            text-transform: none;
+        }
+
+        .section-header h2.highlight-stroke::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%) rotate(-6deg);
+            bottom: 0.18rem;
+            width: 130%;
+            height: 12px;
+            background: linear-gradient(90deg,#dc2626 0%, #ef4444 100%);
+            border-radius: 8px;
+            box-shadow: 0 8px 20px rgba(220,38,38,0.12);
+            z-index: -1;
+            opacity: 0.98;
+        }
+
+        .section-desc {
+            font-size: 1.15rem;
+            color: var(--color-grey-dark);
+            margin-top: 1rem;
+        }
+
+        .about-cards-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .results-box {
+            background: rgba(255,255,255,0.7);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            padding: 2.5rem;
+        }
+
+        .pricing-section {
+            padding-top: 2rem;
+            padding-bottom: 4rem;
+            background: transparent;
+        }
+
+        .pricing-wrap {
+            max-width: 980px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .pricing-copy {
+            max-width: 760px;
+            text-align: center;
+            color: #3a3036;
+        }
+
+        .pricing-copy p {
+            margin-bottom: 0.9rem;
+            color: #3a3036;
+            font-size: clamp(1rem, 1.7vw, 1.2rem);
+            line-height: 1.6;
+        }
+
+        .pricing-kicker {
+            font-weight: 800;
+            font-size: clamp(1rem, 1.7vw, 1.2rem);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #c65d82;
+            margin-bottom: 1.2rem;
+        }
+
+        .pricing-list {
+            list-style: none;
+            padding: 0;
+            margin: 1.5rem auto 1.5rem;
+            max-width: 710px;
+            display: grid;
+            gap: 0.75rem;
+            text-align: left;
+        }
+
+        .pricing-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.8rem;
+            font-size: clamp(1rem, 1.5vw, 1.1rem);
+            font-weight: 600;
+            color: #3a3036;
+            line-height: 1.55;
+        }
+
+        .pricing-list li::before {
+            content: "🔴";
+            display: inline-block;
+            margin-top: 0.1rem;
+            flex-shrink: 0;
+        }
+
+        .pricing-question {
+            font-weight: 700;
+            font-size: clamp(1.1rem, 2vw, 1.5rem);
+            color: #2c2128;
+        }
+
+        .pricing-card {
+            position: relative;
+            width: min(100%, 520px);
+            background: #fffdfd;
+            border: 2px solid #f2d7e3;
+            border-radius: 28px;
+            padding: 2.3rem 1.9rem 1.6rem;
+            box-shadow: 0 18px 40px rgba(198, 93, 130, 0.12);
+            text-align: left;
+            overflow: hidden;
+        }
+
+        .save-badge {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            background: #ff4d4d;
+            color: #fff;
+            font-size: 0.7rem;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            padding: 0.45rem 0.7rem;
+            border-radius: 999px;
+        }
+
+        .pricing-card-header {
+            font-size: clamp(1.3rem, 2vw, 1.8rem);
+            font-weight: 800;
+            line-height: 1.3;
+            margin: 0 4.2rem 0.4rem 0;
+            color: #171717;
+        }
+
+        .pricing-card-subtitle {
+            color: #7a6a70;
+            font-size: 0.82rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .price-container {
+            display: flex;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .old-price {
+            font-size: 1.05rem;
+            color: #8d7d84;
+            text-decoration: line-through;
+            font-weight: 600;
+        }
+
+        .current-price {
+            font-size: 2.3rem;
+            font-weight: 900;
+            color: #171717;
+            line-height: 1;
+        }
+
+        .promo-tag {
+            background: #fef0f5;
+            color: #bf5078;
+            padding: 0.45rem 0.7rem;
+            border-radius: 8px;
+            font-size: 0.7rem;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        .features-list {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 1.5rem;
+            display: grid;
+            gap: 0.9rem;
+        }
+
+        .features-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.8rem;
+            color: #434142;
+            font-size: 0.9rem;
+            line-height: 1.45;
+            font-weight: 600;
+        }
+
+        .features-list li svg {
+            width: 18px;
+            height: 18px;
+            stroke: #d88ca9;
+            flex-shrink: 0;
+            margin-top: 0.1rem;
+        }
+
+        .cta-button-offer {
+            display: block;
+            width: 100%;
+            text-align: center;
+            text-decoration: none;
+            background: #1b1b1b;
+            color: #fff;
+            border-radius: 999px;
+            padding: 1rem 1.2rem;
+            font-size: 0.9rem;
+            font-weight: 800;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            transition: var(--transition);
+        }
+
+        .cta-button-offer:hover {
+            background: #2d2d2d;
+            transform: translateY(-2px);
+        }
+
+        .card-footer-text {
+            text-align: center;
+            margin-top: 1.2rem;
+            font-size: 0.74rem;
+            line-height: 1.5;
+            color: #6f6368;
+        }
+
+        .card-footer-text span {
+            display: block;
+            margin-top: 0.4rem;
+            color: #c35d81;
+            font-size: 0.72rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            font-weight: 800;
+        }
+
+        .results-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            font-weight: 800;
+            font-size: clamp(1.2rem, 3vw, 1.6rem);
+            color: var(--color-charcoal);
+        }
+
+        .results-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.2rem;
+        }
+
+        @media (min-width: 600px) {
+            .results-list {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .results-list li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.98rem;
+            font-weight: 500;
+            background: var(--bg-white);
+            padding: 0.8rem 1.2rem;
+            border-radius: var(--radius-md);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+            border: 1px solid rgba(0,0,0,0.03);
+            transition: var(--transition);
+        }
+
+        .results-list li:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(217, 107, 150, 0.12);
+            border-color: rgba(217, 107, 150, 0.35);
+            background: linear-gradient(180deg, #fff7fb 0%, #fdeaf2 100%);
+        }
+
+        .results-list li .emoji {
+            width: 38px;
+            height: 38px;
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            background: linear-gradient(180deg, #fff7fb 0%, #fdeaf2 100%);
+            border: 1px solid rgba(217, 107, 150, 0.2);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 6px 14px rgba(217, 107, 150, 0.08);
+            font-size: 1.2rem;
+            color: #d96b96;
+            font-family: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif;
+            line-height: 1;
+        }
+
+        .custom-icon {
+            width: 44px;
+            height: 44px;
+            min-width: 44px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: #e85596;
+            border: 3px solid #fff;
+            box-shadow: 0 8px 20px rgba(232, 85, 150, 0.22);
+            flex-shrink: 0;
+        }
+
+        .custom-icon svg {
+            width: 20px;
+            height: 20px;
+            stroke: #fff;
+            fill: none;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        /* cta-highlight-box removed */
+
+        .comparison-quote {
+            text-align: center;
+            margin-top: 3rem;
+            font-style: italic;
+            font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+            color: var(--color-charcoal);
+            font-weight: 500;
+            position: relative;
+            padding: 0 2rem;
+        }
+
+        .comparison-quote::before, .comparison-quote::after {
+            content: '"';
+            font-size: 3rem;
+            color: var(--color-gold-light);
+            position: absolute;
+            line-height: 1;
+        }
+
+        .comparison-quote::before { left: -5px; top: -15px; }
+        .comparison-quote::after { right: -5px; bottom: -35px; }
+
+        /* Responsive video under comparison quote */
+        .about-video {
+            max-width: 920px;
+            margin: 1.5rem auto 2rem auto;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+        }
+
+        .about-video video {
+            width: 100%;
+            height: auto;
+            display: block;
+            background: #000;
+        }
+
+        /* === BEFORE/AFTER CAROUSEL === */
+        .ba-carousel {
+            padding: 2rem 0 0 0;
+        }
+
+        .ba-carousel .carousel-wrap {
+            max-width: 1100px;
+            margin: 0 auto 2rem auto;
+            position: relative;
+        }
+
+        .ba-carousel .carousel-track {
+            display: flex;
+            gap: 20px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+            padding-bottom: 8px;
+        }
+
+        .ba-carousel .carousel-item {
+            flex: 0 0 360px;
+            width: 360px;
+            scroll-snap-align: start;
+            border-radius: 24px;
+            overflow: hidden;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(255, 244, 247, 0.96));
+            box-shadow: 0 18px 36px rgba(19, 14, 17, 0.07), 0 3px 12px rgba(218, 158, 177, 0.13);
+            border: 1px solid rgba(214, 160, 182, 0.2);
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            justify-content: flex-start;
+            padding: 0;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+
+        .ba-carousel .carousel-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 24px 52px rgba(17,17,17,0.12), 0 10px 20px rgba(226, 154, 176, 0.18);
+            border-color: rgba(208, 111, 146, 0.3);
+        }
+
+        .ba-carousel .carousel-item img {
+            width: 100%;
+            height: 420px;
+            display: block;
+            object-fit: contain;
+            object-position: center;
+            background: linear-gradient(180deg, #fff9fb 0%, #f8eef3 100%);
+        }
+
+        .ba-carousel .carousel-caption {
+            background: linear-gradient(180deg, rgba(255, 250, 252, 0.98), rgba(249, 242, 246, 0.98));
+            padding: 1rem 1.1rem 1.15rem;
+            border-top: 1px solid rgba(220, 176, 193, 0.25);
+        }
+
+        .ba-carousel .carousel-caption strong {
+            display: block;
+            font-size: 1.08rem;
+            font-weight: 800;
+            color: #1b1b1b;
+            margin-bottom: 0.42rem;
+            letter-spacing: -0.03em;
+            font-family: var(--font-heading);
+        }
+
+        .ba-carousel .carousel-caption p {
+            margin: 0;
+            color: #56464d;
+            font-size: 0.81rem;
+            line-height: 1.55;
+            font-style: normal;
+        }
+
+        .ba-carousel .carousel-controls {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            pointer-events: none;
+        }
+
+        .ba-carousel .carousel-controls button {
+            pointer-events: all;
+            position: absolute;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.92);
+            border: 1px solid rgba(212, 141, 169, 0.2);
+            width: 46px;
+            height: 46px;
+            border-radius: 999px;
+            box-shadow: 0 12px 24px rgba(17,17,17,0.08);
+            cursor: pointer;
+            color: #a64d6d;
+            font-size: 1.1rem;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .ba-carousel .carousel-controls button:hover {
+            transform: translateY(-50%) scale(1.04);
+            box-shadow: 0 14px 26px rgba(196, 119, 151, 0.18);
+        }
+
+        .ba-carousel .carousel-prev { left: -18px; }
+        .ba-carousel .carousel-next { right: -18px; }
+
+        /* === CERTYFIKATY CAROUSEL === */
+        .cert-carousel {
+            padding: 2rem 0 3rem;
+            background: linear-gradient(180deg, rgba(255,255,255,0.2), rgba(255,245,248,0.7));
+        }
+
+        .cert-header {
+            max-width: 1200px;
+            margin: 0 auto 1.2rem;
+            padding: 0 18px;
+            text-align: center;
+        }
+
+        .cert-header .eyebrow {
+            display: inline-block;
+            margin-bottom: 0.6rem;
+            font-size: 0.74rem;
+            letter-spacing: 0.18em;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: #d66790;
+        }
+
+        .cert-header h3 {
+            margin: 0;
+            font-size: clamp(1.7rem, 3vw, 2.8rem);
+            line-height: 1.1;
+            letter-spacing: -0.04em;
+            font-weight: 800;
+            color: #1d1d1d;
+            font-family: var(--font-heading);
+        }
+
+        .cert-carousel .carousel-wrap {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            padding: 0 18px;
+        }
+
+        .cert-carousel .carousel-track {
+            display: flex;
+            gap: 18px;
+            overflow-x: auto;
+            scroll-snap-type: x proximity;
+            -webkit-overflow-scrolling: touch;
+            padding: 0.8rem 0 1rem;
+            scrollbar-width: none;
+        }
+
+        .cert-carousel .carousel-track::-webkit-scrollbar {
+            display: none;
+        }
+
+        .cert-carousel .cert-item {
+            flex: 0 0 260px;
+            width: 260px;
+            height: 360px;
+            scroll-snap-align: start;
+            background: transparent;
+            border: none;
+            border-radius: 0;
+            box-shadow: none;
+            overflow: hidden;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        .cert-carousel .cert-item:hover {
+            transform: translateY(-4px);
+            box-shadow: none;
+        }
+
+        .cert-carousel .cert-item img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: center;
+            background: transparent;
+            border-radius: 0;
+        }
+
+        .cert-carousel .carousel-controls {
+            position: absolute;
+            inset: 50% 0 auto 0;
+            pointer-events: none;
+            transform: translateY(-50%);
+        }
+
+        .cert-carousel .carousel-controls button {
+            pointer-events: all;
+            position: absolute;
+            width: 46px;
+            height: 46px;
+            border: none;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.94);
+            box-shadow: 0 10px 22px rgba(31, 31, 31, 0.08);
+            color: #3d2d35;
+            font-size: 1.8rem;
+            line-height: 1;
+            cursor: pointer;
+        }
+
+        .cert-carousel .carousel-prev { left: -5px; }
+        .cert-carousel .carousel-next { right: -5px; }
+
+        @media (max-width: 900px) {
+            .ba-carousel .carousel-item { flex: 0 0 92%; }
+            .cert-carousel .cert-item { flex-basis: 220px; width: 220px; }
+            .cert-carousel .cert-item img { height: 300px; }
+        }
+
+        /* === SECTION: Daily Choice Simple === */
+        .daily-choice {
+            padding: 3rem 1.5rem 2rem;
+            background: transparent;
+        }
+
+        .daily-choice .card {
+            max-width: 1160px;
+            margin: 0 auto;
+            background: linear-gradient(180deg, rgba(255,255,255,0.82), rgba(255,247,250,0.96));
+            border: 1px solid rgba(221, 171, 192, 0.38);
+            border-radius: 32px;
+            padding: 2.4rem 1.6rem 2.1rem;
+            box-shadow: 0 24px 50px rgba(122, 81, 97, 0.08), inset 0 1px 0 rgba(255,255,255,0.7);
+            display: flex;
+            flex-direction: column;
+            gap: 1.6rem;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .daily-choice .text {
+            color: var(--color-charcoal);
+            line-height: 1.6;
+            font-size: 1.05rem;
+            max-width: 920px;
+        }
+
+        .daily-choice .text h3 {
+            margin-top: 0;
+            margin-bottom: 0.9rem;
+            font-size: clamp(2.1rem, 3.2vw, 3.2rem);
+            font-family: var(--font-heading);
+            font-weight: 800;
+            letter-spacing: -0.05em;
+            color: #171717;
+            line-height: 1.08;
+        }
+
+        .daily-choice .text p {
+            margin: 0 auto 0.85rem;
+            max-width: 780px;
+            font-size: clamp(1rem, 1.5vw, 1.18rem);
+            color: #4e454a;
+            line-height: 1.65;
+        }
+
+        .daily-choice .highlight {
+            display: inline-block;
+            background: linear-gradient(180deg, transparent 62%, rgba(245, 203, 220, 0.9) 62%);
+            padding: 0 0.12em;
+            font-weight: 700;
+            color: #1f1f1f;
+            border-radius: 0.12em;
+        }
+
+        .pink-mark {
+            display: inline-block;
+            background: linear-gradient(180deg, transparent 58%, rgba(233, 81, 87, 0.66) 58%);
+            padding: 0 0.12em;
+            font-weight: 700;
+            color: #1f1f1f;
+        }
+
+        .daily-choice .highlight.accent {
+            background: linear-gradient(180deg, transparent 55%, rgba(74, 172, 108, 0.7) 55%);
+        }
+
+        .daily-choice .choice-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0.75rem auto 0.5rem;
+        }
+
+        .daily-choice .choice-divider::before,
+        .daily-choice .choice-divider::after {
+            content: "";
+            display: block;
+            width: 170px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(158, 120, 138, 0.7), transparent);
+        }
+
+        .daily-choice .choice-divider span {
+            width: 92px;
+            height: 92px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 1.2rem;
+            background: linear-gradient(135deg, #f5c9d9 0%, #d98aa6 100%);
+            border-radius: 50%;
+            font-size: 1rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            color: #ffffff;
+            box-shadow: 0 14px 22px rgba(216, 138, 163, 0.28);
+            border: 2px solid rgba(255,255,255,0.7);
+        }
+
+        .daily-choice .photo {
+            width: min(100%, 960px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .daily-choice .photo img {
+            width: 100%;
+            max-width: 100%;
+            height: auto;
+            margin-left: 0;
+            margin-right: 0;
+            border-radius: 22px;
+            object-fit: cover;
+            object-position: center center;
+            box-shadow: 0 20px 36px rgba(0,0,0,0.12);
+            border: 1px solid rgba(221, 171, 192, 0.22);
+        }
+
+        @media (max-width: 900px) {
+            .daily-choice .card { flex-direction: column; }
+            .daily-choice .photo { width: 92%; flex-basis: auto; }
+            .daily-choice .text { text-align: center; }
+            .daily-choice .choice-divider::before,
+            .daily-choice .choice-divider::after { width: 86px; }
+            .daily-choice .choice-divider span {
+                width: 70px;
+                height: 70px;
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (min-width: 901px) {
+            .daily-choice .card { max-width: 1100px; }
+            .daily-choice .photo img {
+                width: 100%;
+                max-width: 100%;
+                max-height: 62vh;
+                border-radius: 18px;
+            }
+        }
+
+        .choice-final-section {
+            padding: 4rem 1rem 5rem;
+            background: linear-gradient(180deg, rgba(255,255,255,0.45) 0%, rgba(255,247,249,0.92) 100%);
+        }
+
+        .choice-final-header {
+            max-width: 900px;
+            margin: 0 auto 2rem;
+            text-align: center;
+        }
+
+        .choice-final-kicker {
+            display: inline-block;
+            margin-bottom: 0.7rem;
+            font-size: 0.74rem;
+            font-weight: 800;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: #d86790;
+        }
+
+        .choice-final-header h2 {
+            margin: 0;
+            font-size: clamp(2rem, 3vw, 3.1rem);
+            line-height: 1.1;
+            letter-spacing: -0.04em;
+            color: #1d1d1d;
+            font-family: var(--font-heading);
+        }
+
+        .choice-final-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1.5rem;
+        }
+
+        .choice-path {
+            min-height: 260px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 2rem 1.5rem;
+            border-radius: 28px;
+            border: 1px solid rgba(209, 168, 182, 0.28);
+            background: rgba(255,255,255,0.84);
+            box-shadow: 0 18px 36px rgba(80, 52, 63, 0.06);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+        }
+
+        .choice-path-tag {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 120px;
+            padding: 0.5rem 0.8rem;
+            border-radius: 999px;
+            font-size: 0.7rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            background: rgba(255,255,255,0.7);
+            border: 1px solid rgba(0,0,0,0.06);
+        }
+
+        .choice-path p {
+            margin: 0;
+            font-size: clamp(1.05rem, 2vw, 1.5rem);
+            line-height: 1.45;
+            letter-spacing: -0.02em;
+            font-weight: 600;
+            color: #2e2e2e;
+            max-width: 26ch;
+        }
+
+        .choice-path-red:hover {
+            background: linear-gradient(135deg, rgba(255, 136, 148, 0.16), rgba(255, 92, 106, 0.28));
+            border-color: rgba(220, 60, 76, 0.35);
+            transform: translateY(-4px);
+            box-shadow: 0 22px 40px rgba(189, 72, 88, 0.12);
+        }
+
+        .choice-path-green:hover {
+            background: linear-gradient(135deg, rgba(126, 210, 146, 0.18), rgba(61, 169, 93, 0.25));
+            border-color: rgba(44, 161, 88, 0.38);
+            transform: translateY(-4px);
+            box-shadow: 0 22px 40px rgba(49, 142, 77, 0.12);
+        }
+
+        .choice-path-red:hover p,
+        .choice-path-green:hover p {
+            color: #1d1d1d;
+        }
+
+        @media (max-width: 760px) {
+            .choice-final-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .choice-path {
+                min-height: 220px;
+            }
+        }
+
+        /* === SEKCJA HISTORII & METAMORFOZY === */
+        #story {
+            background-color: var(--bg-white);
+        }
+
+        .story-layout {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 4rem;
+            align-items: flex-start;
+        }
+
+        .story-layout > div:first-child {
+            width: min(100%, 760px);
+            margin: 0 auto;
+        }
+
+        /* Metamorphosis Graphic Card */
+        .metamorphosis-card {
+            position: relative;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            border: 1px solid var(--glass-border);
+            aspect-ratio: 4 / 5;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            box-shadow: var(--glass-shadow-hover);
+            background: linear-gradient(135deg, #111111 0%, #2e2e2e 100%);
+            color: var(--bg-white);
+        }
+
+        /* Modifier: show only photo without card decorations */
+        .metamorphosis-card.metamorphosis-only-photo {
+            background: transparent;
+            border: none;
+            box-shadow: none;
+            padding: 0;
+        }
+
+        /* Placeholder do zmiany */
+        .metamorphosis-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 1.5rem;
+            border: 2px dashed rgba(255, 255, 255, 0.2);
+            border-radius: var(--radius-md);
+            padding: 2rem;
+            transition: var(--transition);
+        }
+
+        .metamorphosis-placeholder.metamorphosis-only-photo {
+            border: none;
+            padding: 0;
+            gap: 0;
+            background: transparent;
+            align-items: stretch;
+            justify-content: center;
+        }
+
+        .metamorphosis-media {
+            width: 100%;
+            height: clamp(520px, 75vw, 760px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border-radius: 14px;
+            margin-bottom: 8px;
+            align-self: stretch;
+            background: transparent;
+            padding: 0;
+        }
+
+        .metamorphosis-media img {
+            display: block;
+            width: auto;
+            max-width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: center center;
+            border-radius: 14px;
+            background: transparent;
+        }
+
+        .metamorphosis-photo {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        .metamorphosis-placeholder:hover {
+            border-color: var(--color-pink);
+            background: rgba(245, 203, 220, 0.04);
+        }
+
+        .metamorphosis-icon {
+            font-size: 3rem;
+            animation: pulseStar 2s infinite ease-in-out;
+        }
+
+        @keyframes pulseStar {
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.15); opacity: 1; filter: drop-shadow(0 0 10px var(--color-pink)); }
+        }
+
+        .metamorphosis-tag {
+            background: var(--color-pink);
+            color: var(--color-charcoal);
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .metamorphosis-instruction {
+            font-size: 0.8rem;
+            color: var(--color-grey-medium);
+            max-width: 250px;
+        }
+
+        /* Historia Karoliny - Oś pionowa (Timeline) */
+        .story-text-container h2 {
+            text-align: left;
+            margin-bottom: 1.5rem;
+        }
+
+        .story-lead-quote {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--color-pink-deep);
+            margin-bottom: 2rem;
+            line-height: 1.5;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 1.8rem;
+            border-left: 2px solid var(--color-grey-light);
+            display: flex;
+            flex-direction: column;
+            gap: 2.2rem;
+        }
+
+        .timeline-item {
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: calc(-1.8rem - 6px);
+            top: 6px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: var(--color-pink);
+            border: 3px solid var(--bg-white);
+            box-shadow: 0 0 0 3px rgba(245, 203, 220, 0.28);
+            transition: var(--transition);
+        }
+
+        .timeline-item:hover::before {
+            background-color: var(--color-charcoal);
+            transform: scale(1.2);
+        }
+
+        .timeline-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 0.4rem;
+            color: var(--color-charcoal);
+        }
+
+        .timeline-text {
+            font-size: 0.95rem;
+            color: var(--color-grey-dark);
+            line-height: 1.6;
+        }
+
+        /* === SEKCJA PROBLEM === */
+        #problem {
+            background:
+                radial-gradient(circle at top left, rgba(245, 203, 220, 0.26), transparent 30%),
+                linear-gradient(180deg, rgba(255,255,255,0.22) 0%, rgba(249,250,251,0.96) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        #problem::before {
+            content: "";
+            position: absolute;
+            inset: 0 auto auto 0;
+            width: 320px;
+            height: 320px;
+            background: radial-gradient(circle, rgba(235, 172, 194, 0.15), transparent 68%);
+            pointer-events: none;
+        }
+
+        .problem-intro-cards {
+            display: grid;
+            grid-template-columns: repeat(1, minmax(0, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+            margin-bottom: 4rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .problem-card {
+            position: relative;
+            background: linear-gradient(180deg, rgba(255,255,255,0.94) 0%, rgba(255, 249, 252, 0.86) 100%);
+            border: 1px solid rgba(203, 162, 177, 0.18);
+            border-radius: 24px;
+            padding: 1.8rem 1.4rem 1.6rem;
+            box-shadow: 0 14px 36px rgba(17, 17, 17, 0.04), inset 0 1px 0 rgba(255,255,255,0.8);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+            overflow: hidden;
+        }
+
+        .problem-card::before {
+            content: "";
+            position: absolute;
+            inset: 0 0 auto 0;
+            height: 4px;
+            background: linear-gradient(90deg, rgba(234, 160, 183, 0.9), rgba(255,255,255,0.15));
+        }
+
+        .problem-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 22px 46px rgba(195, 118, 151, 0.12);
+            border-color: rgba(209, 122, 156, 0.28);
+        }
+
+        .problem-icon-wrapper {
+            width: 54px;
+            height: 54px;
+            border-radius: 18px;
+            background: linear-gradient(180deg, #fff5f8 0%, #fde8f1 100%);
+            border: 1px solid rgba(217, 107, 150, 0.22);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.7), 0 12px 24px rgba(217, 107, 150, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1.2rem;
+            color: #d96b96;
+            font-family: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif;
+        }
+
+        .problem-card .custom-icon {
+            width: 56px;
+            height: 56px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 18px;
+            background: linear-gradient(180deg, #fff8fb 0%, #fceaf2 100%);
+            border: 1px solid rgba(209, 122, 156, 0.2);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.8), 0 10px 22px rgba(209, 122, 156, 0.08);
+            margin-bottom: 1.2rem;
+        }
+
+        .problem-card .custom-icon svg {
+            width: 26px;
+            height: 26px;
+            stroke: #cc6d91;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            fill: none;
+        }
+
+        .problem-card-title {
+            font-size: 1.12rem;
+            font-weight: 800;
+            margin-bottom: 0.6rem;
+            letter-spacing: -0.02em;
+            color: #1d1d1d;
+        }
+
+        .problem-card-desc {
+            font-size: 0.92rem;
+            line-height: 1.7;
+            color: var(--color-grey-dark);
+        }
+
+        /* Sekcja Maskowania problemów i Emocjonalne Call to Action */
+        .mask-section {
+            position: relative;
+            background: linear-gradient(135deg, rgba(255,255,255,0.8) 0%, rgba(255,248,250,0.82) 100%);
+            border: 1px solid rgba(205, 143, 167, 0.22);
+            border-radius: 30px;
+            padding: 2.6rem 2rem;
+            margin-bottom: 4rem;
+            text-align: center;
+            box-shadow: 0 24px 60px rgba(17,17,17,0.04);
+            backdrop-filter: blur(8px);
+        }
+
+        .mask-badge {
+            background: linear-gradient(135deg, rgba(242, 188, 210, 0.4), rgba(255,255,255,0.7));
+            color: #911f47;
+            padding: 0.45rem 1.1rem;
+            border-radius: 999px;
+            font-size: 0.76rem;
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+            border: 1px solid rgba(189, 106, 138, 0.16);
+        }
+
+        .mask-title {
+            font-size: clamp(1.5rem, 3.5vw, 2.15rem);
+            font-weight: 800;
+            margin-bottom: 1rem;
+            letter-spacing: -0.04em;
+        }
+
+        .symptoms-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+            margin: 2rem 0;
+            text-align: left;
+        }
+
+        .symptom-item {
+            background: rgba(255,255,255,0.64);
+            padding: 1rem 1.2rem;
+            border-radius: 18px;
+            border: 1px solid rgba(28, 28, 28, 0.04);
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-weight: 600;
+            font-size: 0.95rem;
+            box-shadow: 0 8px 20px rgba(17,17,17,0.02);
+        }
+
+        .symptom-bullet {
+            width: 2rem;
+            height: 2rem;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(255, 97, 119, 0.16), rgba(252, 178, 192, 0.38));
+            color: #d63a54;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .solution-pitch {
+            max-width: 850px;
+            margin: 0 auto;
+            text-align: center;
+            padding: 2rem 1.2rem 0.5rem;
+        }
+
+        .solution-pitch h3 {
+            font-size: clamp(1.5rem, 4vw, 2.3rem);
+            margin-bottom: 1.2rem;
+            letter-spacing: -0.04em;
+        }
+
+        .solution-pitch p {
+            font-size: 1.08rem;
+            margin-bottom: 2.5rem;
+            color: var(--color-grey-dark);
+        }
+
+        .solution-pitch .btn {
+            width: 100%;
+            max-width: 420px;
+            margin-left: auto;
+            margin-right: auto;
+            white-space: normal;
+            overflow-wrap: anywhere;
+        }
+
+        @media (max-width: 600px) {
+            .solution-pitch {
+                padding-left: 0;
+                padding-right: 0;
+            }
+
+            .solution-pitch .btn {
+                padding: 0.95rem 1rem;
+                font-size: 0.68rem;
+                line-height: 1.2;
+                letter-spacing: 0;
+                white-space: nowrap;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .problem-intro-cards {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .symptoms-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+
+        @media (min-width: 1100px) {
+            .problem-intro-cards {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+            }
+        }
+
+        .offer-section {
+            background: linear-gradient(180deg, #fff7fa 0%, #fdf2f5 100%);
+            border-top: 1px solid rgba(217, 140, 168, 0.2);
+            padding: 4rem 1.25rem 4.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #333333;
+        }
+
+        .offer-section .sub-heading {
+            color: #d98ca8;
+            font-size: 0.76rem;
+            font-weight: 800;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            margin-bottom: 0.7rem;
+        }
+
+        .offer-section .main-title {
+            font-size: clamp(1.8rem, 3vw, 2.5rem);
+            font-weight: 800;
+            color: #2b2b2b;
+            margin: 0 0 0.65rem 0;
+            line-height: 1.2;
+            display: inline-block;
+            position: relative;
+        }
+
+        .offer-section .main-title::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -0.16em;
+            height: 0.22em;
+            background: linear-gradient(90deg, rgba(232, 157, 182, 0.95), rgba(240, 193, 210, 0.9));
+            border-radius: 999px;
+            transform: skewX(-12deg);
+            transform-origin: left center;
+            z-index: -1;
+        }
+
+        .offer-section .sub-title {
+            color: #777777;
+            font-size: 0.92rem;
+            margin: 0 0 2.2rem;
+        }
+
+        .offer-section .pricing-card {
+            position: relative;
+            background: rgba(255, 255, 255, 0.45);
+            border: 1px solid rgba(217, 140, 168, 0.25);
+            border-radius: 22px;
+            max-width: 440px;
+            width: 100%;
+            padding: 2.5rem 1.8rem 2rem;
+            box-shadow: 0 14px 32px rgba(217, 140, 168, 0.08);
+            box-sizing: border-box;
+            text-align: left;
+        }
+
+        .offer-section .save-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: #ff4d4f;
+            color: #ffffff;
+            font-size: 0.6rem;
+            font-weight: 700;
+            padding: 0.35rem 0.55rem;
+            border-radius: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            white-space: nowrap;
+            z-index: 2;
+        }
+
+        .offer-section .card-title {
+            font-size: 1.7rem;
+            font-weight: 800;
+            color: #1a1a1a;
+            margin: 0 0 0.5rem 0;
+            padding-right: 0;
+            line-height: 1.2;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .offer-section .card-subtitle {
+            font-size: 0.8rem;
+            color: #888888;
+            margin-bottom: 1.6rem;
+        }
+
+        .offer-section .price-container {
+            display: flex;
+            align-items: baseline;
+            gap: 0.7rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.6rem;
+        }
+
+        .offer-section .old-price {
+            text-decoration: line-through;
+            color: #9a9295;
+            font-size: 1.05rem;
+            font-weight: 600;
+        }
+
+        .offer-section .current-price {
+            font-size: 2.1rem;
+            font-weight: 800;
+            color: #1a1a1a;
+            line-height: 1;
+        }
+
+        .offer-section .promo-tag {
+            background-color: #fdeaf2;
+            color: #c95d86;
+            font-size: 0.72rem;
+            font-weight: 800;
+            padding: 0.3rem 0.5rem;
+            border-radius: 0.35rem;
+            letter-spacing: 0.04em;
+        }
+
+        .offer-section .features-list {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 1.8rem 0;
+            display: grid;
+            gap: 0.65rem;
+        }
+
+        .offer-section .features-list li {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.9rem;
+            color: #444444;
+            line-height: 1.35;
+            text-align: left;
+            background: rgba(255, 255, 255, 0.38);
+            border: 1px solid rgba(217, 140, 168, 0.2);
+            border-radius: 12px;
+            padding: 0.7rem 0.8rem;
+            box-shadow: 0 6px 16px rgba(217, 140, 168, 0.06);
+        }
+
+        .offer-section .features-list li svg {
+            width: 24px;
+            min-width: 24px;
+            height: 24px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            stroke: #d98ca8;
+            flex-shrink: 0;
+        }
+
+        .faq-section {
+            background: linear-gradient(180deg, #fff8fa 0%, #fef2f6 100%);
+            padding: 4rem 1.25rem 5rem;
+        }
+
+        .faq-wrap {
+            max-width: 980px;
+            margin: 0 auto;
+        }
+
+        .faq-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .faq-header h2 {
+            font-size: clamp(2rem, 3vw, 3rem);
+            font-weight: 800;
+            margin: 0 0 0.6rem;
+            color: #2a2a2a;
+            letter-spacing: -0.04em;
+        }
+
+        .faq-header p {
+            font-size: 1rem;
+            color: #5e5357;
+            margin: 0;
+        }
+
+        .faq-accordion {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .faq-item {
+            background: rgba(255, 255, 255, 0.18);
+            border: 1px solid rgba(155, 110, 127, 0.12);
+            border-radius: 16px;
+            box-shadow: none;
+            overflow: hidden;
+            transition: all 0.25s ease;
+        }
+
+        .faq-item.active {
+            background: rgba(255, 255, 255, 0.25);
+            border-color: rgba(155, 110, 127, 0.14);
+        }
+
+        .faq-question {
+            width: 100%;
+            background: transparent;
+            border: none;
+            padding: 1.15rem 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            text-align: left;
+            font-family: var(--font-primary);
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #2a2a2a;
+            cursor: pointer;
+        }
+
+        .faq-question span {
+            display: inline-block;
+            flex: 1;
+        }
+
+        .faq-toggle {
+            width: 24px;
+            height: 24px;
+            min-width: 24px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.12);
+            color: #c58ba0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            font-weight: 700;
+            transition: transform 0.25s ease, background 0.25s ease;
+        }
+
+        .faq-item.active .faq-toggle {
+            transform: rotate(180deg);
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s ease, padding 0.35s ease;
+            padding: 0 1.2rem;
+            background: rgba(255, 255, 255, 0.24);
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 320px;
+            padding: 0 1.2rem 1.1rem;
+        }
+
+        .faq-answer p {
+            margin: 0;
+            color: #4a4045;
+            line-height: 1.7;
+            font-size: 0.96rem;
+        }
+
+        @media (max-width: 640px) {
+            .faq-question {
+                padding: 1rem 1rem;
+            }
+
+            .faq-answer {
+                padding: 0 1rem;
+            }
+
+            .faq-item.active .faq-answer {
+                padding: 0 1rem 1rem;
+            }
+        }
+
+        .offer-section .cta-button {
+            display: block;
+            width: 100%;
+            background-color: #1c1d1f;
+            color: #ffffff;
+            text-align: center;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 800;
+            padding: 1rem 1.2rem;
+            border-radius: 999px;
+            letter-spacing: 0.04em;
+            transition: background-color 0.2s ease, transform 0.1s ease;
+            box-sizing: border-box;
+        }
+
+        .offer-section .cta-button:hover {
+            background-color: #333333;
+            transform: translateY(-1px);
+        }
+
+        .offer-section .card-footer-text {
+            text-align: center;
+            font-size: 0.75rem;
+            color: #777777;
+            margin-top: 1.5rem;
+            line-height: 1.4;
+        }
+
+        .offer-section .card-footer-text span {
+            display: block;
+            color: #d98ca8;
+            font-weight: 800;
+            font-size: 0.74rem;
+            letter-spacing: 0.08em;
+            margin-top: 0.4rem;
+            text-transform: uppercase;
+        }
+
+        /* === FORMULARZ ZAPISU (LEAD CAPTURE) === */
+        #lead-form-section {
+            display: none;
+        }
+
+        .form-wrapper {
+            display: none;
+        }
+
+        /* Checkboxy / Zgody */
+        .consent-group {
+            display: none;
+        }
+
+        .consent-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 0.78rem;
+            color: var(--color-grey-dark);
+            line-height: 1.4;
+            cursor: pointer;
+        }
+
+        .consent-checkbox {
+            margin-top: 2px;
+            accent-color: var(--color-gold);
+            cursor: pointer;
+        }
+
+        /* Stopka */
+        footer {
+            border-top: 1px solid var(--color-grey-light);
+            padding: 2.5rem 1.5rem;
+            text-align: center;
+            background: var(--bg-light);
+            font-size: 0.85rem;
+            color: var(--color-grey-medium);
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.8rem 1.25rem;
+            margin-top: 1rem;
+        }
+
+        .footer-links a {
+            color: var(--color-grey-dark);
+            text-decoration: none;
+            transition: var(--transition);
+            padding: 0.6rem 0.9rem;
+            border-radius: 999px;
+            border: 1px solid rgba(215, 104, 147, 0.18);
+            background: rgba(255, 255, 255, 0.5);
+            font-weight: 600;
+        }
+
+        .footer-links a:hover {
+            color: #a74f6f;
+            border-color: rgba(215, 104, 147, 0.28);
+            background: rgba(245, 203, 220, 0.18);
+            box-shadow: 0 8px 18px rgba(215, 104, 147, 0.08);
+        }
+
+        /* === DYNAMICZNY TOAST Z POWIADOMIENIEM === */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--color-charcoal);
+            color: var(--bg-white);
+            padding: 1rem 1.8rem;
+            border-radius: var(--radius-md);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transform: translateY(150px);
+            opacity: 0;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.4s ease;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .toast-icon {
+            color: var(--color-gold);
+            font-size: 1.2rem;
+        }
+
+        .live-activity-popup {
+            position: fixed;
+            left: 1.25rem;
+            bottom: 1.25rem;
+            z-index: 12000;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            max-width: min(360px, calc(100vw - 1.5rem));
+            padding: 0.82rem 1rem;
+            border-radius: 18px;
+            background: linear-gradient(135deg, rgba(255, 238, 244, 0.96), rgba(247, 204, 221, 0.96));
+            border: 1px solid rgba(170, 92, 126, 0.18);
+            box-shadow: 0 20px 36px rgba(142, 74, 103, 0.18);
+            color: #3b2330;
+            opacity: 0;
+            transform: translateY(22px) scale(0.98);
+            pointer-events: none;
+            transition: opacity 0.35s ease, transform 0.35s ease;
+        }
+
+        .live-activity-popup.show {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        .live-activity-icon {
+            flex-shrink: 0;
+            width: 2.2rem;
+            height: 2.2rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(216, 68, 124, 0.18), rgba(238, 161, 192, 0.42));
+            color: #b62c62;
+            font-size: 1rem;
+            box-shadow: inset 0 0 0 1px rgba(168, 87, 121, 0.14);
+        }
+
+        .live-activity-text {
+            font-size: 0.8rem;
+            line-height: 1.45;
+            color: rgba(48, 28, 36, 0.94);
+            letter-spacing: 0.01em;
+        }
+
+        .live-activity-text strong {
+            color: #2a1a23;
+            font-weight: 800;
+        }
+
+        @media (max-width: 600px) {
+            .live-activity-popup {
+                left: 0.75rem;
+                right: 0.75rem;
+                bottom: 0.85rem;
+                max-width: none;
+            }
+        }
+
+        /* === RESPONSIVE MEDIA QUERIES (DESKTOP ADJUSTMENTS) === */
+        @media (min-width: 992px) {
+            section {
+                padding: 7rem 2rem;
+            }
+
+            /* Keep hero layout stacked (text first, collage below) */
+            .hero-layout {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+
+            .collage-grid {
+                grid-template-columns: 1fr 1fr 1fr;
+                grid-auto-rows: auto;
+                gap: 20px;
+                align-items: start;
+            }
+
+            /* On desktop make images fill their slots while keeping visual crop */
+                .collage-item { height: auto; }
+                .collage-img { height: 100%; object-fit: cover; }
+
+            /* Make center large item taller and keep aspect */
+                .img-center-large {
+                    display: flex;
+                    align-items: stretch;
+                    justify-content: center;
+                    flex-direction: column;
+                    grid-column: 2 / 3;
+                }
+
+                .img-center-large .center-top .collage-img { max-height: 340px; }
+                .img-center-large .center-bottom .collage-img { max-height: 220px; }
+
+                /* Desktop: fill tiles and use cover for balanced crop */
+                .collage-img { object-fit: cover; }
+                .img-center-large .center-top .collage-img, .img-center-large .center-bottom .collage-img { object-fit: cover; }
+
+            .about-cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .story-layout {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .problem-intro-cards {
+                grid-template-columns: repeat(4, 1fr);
+            }
+
+            .symptoms-grid {
+                flex-direction: row;
+                justify-content: space-between;
+            }
+
+            .symptom-item {
+                flex: 1;
+                justify-content: center;
+            }
+        }
+
+        /* EFEKT WEJŚCIA DLA ANIMACJI PRZEWIJANIA */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* Comparison header styling (centered, larger) */
+        .comparison-header {
+            text-align: center;
+            margin: 3rem auto 1.2rem;
+            max-width: 1280px;
+        }
+
+        .comparison-kicker {
+            display: inline-block;
+            margin: 0 auto 0.8rem;
+            padding: 0.55rem 1.15rem;
+            border-radius: 999px;
+            background: linear-gradient(135deg, rgba(245, 203, 220, 0.7), rgba(255, 255, 255, 0.9));
+            border: 1px solid rgba(212, 141, 169, 0.28);
+            box-shadow: 0 10px 22px rgba(212, 141, 169, 0.12);
+            color: #a84d6d;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            line-height: 1.2;
+        }
+
+        .comparison-hero {
+            text-align: center;
+            font-weight: 800;
+            color: var(--color-charcoal);
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin: 0;
+            line-height: 1.12;
+            letter-spacing: -0.05em;
+            font-family: var(--font-heading);
+            text-wrap: balance;
+        }
+
+        .comparison-hero-sub {
+            text-align: center;
+            font-weight: 800;
+            color: var(--color-charcoal);
+            font-size: clamp(1.15rem, 2.5vw, 1.75rem);
+            margin: 1.2rem auto 0;
+            line-height: 1.2;
+            letter-spacing: 0.04em;
+            font-family: var(--font-heading);
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.55rem;
+            padding: 0.8rem 1.5rem;
+            border-radius: 999px;
+            background: rgba(245, 203, 220, 0.28);
+            border: 1px solid rgba(212, 141, 169, 0.2);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            box-shadow: 0 10px 24px rgba(212, 141, 169, 0.08);
+            width: fit-content;
+            max-width: 100%;
+        }
+
+        .comparison-hero-sub .icon-fire {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 1.4em;
+            height: 1.4em;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(255, 185, 107, 0.28), rgba(224, 87, 103, 0.14));
+            box-shadow: inset 0 0 0 1px rgba(224,87,103,0.12);
+        }
+
+        .pink-mark {
+            display: inline-block;
+            background: linear-gradient(180deg, transparent 62%, rgba(245, 203, 220, 0.9) 62%);
+            padding: 0 0.18em 0.04em;
+            margin: 0 0.06em;
+            font-weight: 800;
+            color: #1f1f1f;
+            border-radius: 0.18em;
+            box-shadow: inset 0 -0.08em 0 rgba(255,255,255,0.2);
+        }
+        /* Utility spacing classes (used for header margins) */
+        .mt-12 { margin-top: 3rem; }
+        .mb-10 { margin-bottom: 2.5rem; }
+
+        @media (max-width: 600px) {
+            .mt-12 { margin-top: 2rem; }
+            .mb-10 { margin-bottom: 1.5rem; }
+
+            .comparison-header {
+                margin-top: 2.4rem;
+                margin-bottom: 1rem;
+                padding: 0 0.5rem;
+            }
+
+            .comparison-hero {
+                font-size: clamp(1.3rem, 5vw, 1.7rem);
+                line-height: 1.18;
+                letter-spacing: -0.025em;
+                text-wrap: balance;
+            }
+
+            .comparison-hero .pink-mark {
+                padding: 0 0.12em 0.06em;
+                margin: 0 0.03em;
+            }
+        }
+
+        /* Post-carousel CTA header */
+        .post-carousel-cta {
+            text-align: center;
+            font-weight: 800;
+            color: var(--color-charcoal);
+            font-size: clamp(1.5rem, 3.8vw, 2.7rem);
+            margin-top: 94px;
+            margin-bottom: 24px;
+            line-height: 1.08;
+            letter-spacing: -0.045em;
+            font-family: var(--font-heading);
+            position: relative;
+            display: inline-block;
+            width: 100%;
+            padding: 0.3rem 0.5rem 0.1rem;
+            text-wrap: balance;
+        }
+
+        .post-carousel-cta::before {
+            content: "";
+            position: absolute;
+            left: 50%;
+            bottom: -0.35em;
+            width: min(72%, 520px);
+            height: 0.38em;
+            transform: translateX(-50%) skewX(-12deg);
+            background: linear-gradient(90deg, rgba(233, 160, 183, 0.94), rgba(244, 210, 225, 0.9), rgba(241, 221, 230, 0.7));
+            border-radius: 999px;
+            opacity: 0.9;
+            filter: blur(0.2px);
+        }
+
+        .post-carousel-kicker {
+            display: block;
+            margin: 0 auto 0.8rem;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: #d76792;
+            text-shadow: 0 0 0 rgba(0, 0, 0, 0);
+        }
+
+        .post-carousel-timer {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1.1rem;
+            margin: 1.2rem auto 1.7rem;
+            padding: 1rem 1.3rem 1rem 1.1rem;
+            background: linear-gradient(145deg, rgba(255,255,255,0.95), rgba(255,247,250,0.8));
+            border: 1px solid rgba(176, 127, 147, 0.14);
+            border-radius: 30px;
+            box-shadow: 0 18px 34px rgba(62, 31, 44, 0.06), inset 0 1px 0 rgba(255,255,255,0.9);
+            width: fit-content;
+            max-width: 100%;
+            backdrop-filter: blur(4px);
+        }
+
+        .timer-label {
+            font-size: 0.74rem;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            font-weight: 800;
+            color: #ac4d74;
+            line-height: 1.2;
+            text-align: right;
+        }
+
+        .timer-face {
+            position: relative;
+            width: 128px;
+            height: 128px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 32% 28%, #ffffff 0%, #fffafc 26%, #fceef3 100%);
+            border: 1.5px solid rgba(187, 133, 152, 0.2);
+            box-shadow: inset 0 2px 10px rgba(255,255,255,0.9), 0 12px 26px rgba(184, 98, 127, 0.08);
+        }
+
+        .timer-face::before {
+            content: "";
+            position: absolute;
+            inset: 12px;
+            border-radius: 50%;
+            border: 1px solid rgba(92, 64, 74, 0.08);
+        }
+
+        .timer-face::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 12px;
+            height: 12px;
+            background: linear-gradient(180deg, #d76792 0%, #af315a 100%);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 0 4px rgba(215, 103, 146, 0.12);
+            z-index: 3;
+        }
+
+        .timer-hand {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 4px;
+            height: 38px;
+            border-radius: 999px;
+            background: linear-gradient(180deg, #e67ca3 0%, #b62e5a 100%);
+            transform-origin: center bottom;
+            transform: translate(-50%, -100%) rotate(0deg);
+            box-shadow: 0 0 12px rgba(182, 46, 90, 0.2);
+            z-index: 2;
+        }
+
+        .timer-mark {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 0;
+            height: 0;
+            background: transparent;
+            border-radius: 999px;
+            transform-origin: center center;
+            display: none;
+        }
+
+        .timer-mark:nth-child(n) {
+            transform: none;
+        }
+
+        @media (max-width: 600px) {
+            .post-carousel-cta { font-size: 1.3rem; margin-top: 60px; margin-bottom: 18px; }
+            .post-carousel-cta::before { width: 78%; }
+            .post-carousel-kicker { font-size: 0.62rem; letter-spacing: 0.16em; }
+            .post-carousel-timer { gap: 0.8rem; padding: 0.85rem 1rem; }
+            .timer-label { font-size: 0.62rem; letter-spacing: 0.16em; }
+            .timer-face { width: 100px; height: 100px; }
+            .post-carousel-timer { margin-bottom: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Dynamiczne Plamy w Tle -->
+    <div class="bg-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <main>
+
+        <!-- SEKCJA HERO (ABOVE THE FOLD) -->
+        <section id="hero">
+            <div class="container">
+                <div class="hero-layout">
+                    <div class="hero-text-content">
+                        <div class="hero-badge">PROGRAM DLA KOBIET 40+</div>
+                        <h1 class="hero-heading">Zmień swoje ciało <span class="hero-heading-accent">po 40-tce</span><br><span class="hero-heading-confidence">i odzyskaj pewność siebie!</span></h1>
+
+                        <p class="hero-subtext"><span>Wystarczy 15 minut dziennie, które spali Twój tłuszcz i wymodeluję sylwetkę.</span></p>
+
+                        <a href="https://aniacendrzak.elms.pl/s/odzyskaj-cialo-po-40.html" class="btn btn-cta-white" target="_blank" rel="noopener noreferrer">Jestem gotowa na zmianę</a>
+                    </div>
+
+                    <div class="hero-collage" style="display:flex;justify-content:center;align-items:center;width:100%;max-width:980px;height:clamp(350px,80vw,520px);margin:0 auto;overflow:hidden;">
+                        <img class="hero-main-image" loading="lazy" src="https://i.imgur.com/KUQTczJ.jpg" referrerpolicy="no-referrer" alt="Kolaż zdjęć programu dla kobiet 40+" style="display:block !important;width:100% !important;max-width:100% !important;height:auto !important;max-height:100% !important;object-fit:contain !important;object-position:center center !important;border-radius:20px !important;box-shadow:0 12px 28px rgba(0,0,0,0.08) !important;margin:0 auto !important;">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEKCJA 1: CZYM JEST PROGRAM & EFEKTY -->
+        <section id="about-program" class="reveal">
+            <div class="container">
+                
+                <div class="section-header">
+                    <h2 class="highlight-stroke"><strong>Tak, mam 48 lat.</strong></h2>
+                    <h3 style="text-align:center; margin: 0.2rem auto 1.2rem; font-size: clamp(1.5rem, 3vw, 2.4rem); line-height:1.1; font-weight:800; letter-spacing:-0.04em;">Zrobiłam życiową formę przed 50-tką</h3>
+                    <div style="display:flex; justify-content:center; margin: 0 auto 1.8rem; max-width: 720px;">
+                        <img src="https://i.imgur.com/UAjWxca.jpg" alt="Moja sylwetka w wieku 48 lat" referrerpolicy="no-referrer" style="display:block; width:100%; max-width:460px; height:auto; border-radius: 20px; object-fit: cover;">
+                    </div>
+                    <p class="section-desc">
+                        Doskonale wiem, że <strong>jędrna</strong>, <strong>lekka</strong>, <strong>zdrowa</strong> i <strong>szczupła</strong> sylwetka nie jest zarezerwowana tylko dla młodych dziewczyn.
+                    </p>
+                    <p class="section-desc">
+                        Upływ czasu i zmiany hormonalne <strong>wcale nie muszą oznaczać</strong> utraty naszej figury, energii i pewności siebie.
+                    </p>
+                    <p class="section-desc">
+                        My, <strong>kobiety 40+</strong>, nie musimy się na to godzić!
+                    </p>
+                    <p class="section-desc" style="font-size:1.05rem;">
+                        <strong>JA MÓWIĘ STOP!</strong> Każda z nas zasługuje na <strong>estetyczne, zdrowe i atrakcyjne ciało</strong> niezależnie od wieku.
+                    </p>
+                    <p class="section-desc">
+                        Dlatego stworzyłam ten program z myślą o <strong>zapracowanych kobietach 40+</strong>, które prowadzą intensywne życie, mają na głowie rodzinę, pracę, obowiązki i nie chcą tracić czasu na metody, które nie działają.
+                    </p>
+                    <p class="section-desc">
+                        Nie każda z nas ma czas na trening 4–5 razy w tygodniu po 2–3 godziny, ale każda z nas chce czuć się <strong>seksownie</strong>, <strong>lepiej w swoim ciele</strong> i <strong>zdrowo</strong> przez całe życie.
+                    </p>
+                    <p class="section-desc">
+                        Mój program to <strong>15 minut ruchu dziennie</strong> — wystarczy tyle, by zacząć zmieniać ciało, a jednocześnie nie zabierać zbyt wielu godzin z codzienności.
+                    </p>
+                    <p class="section-desc">
+                        Nie musisz być wyćwiczona ani mieć doświadczenia — <strong>wystarczy chęć do zmiany</strong>. To właśnie tutaj zaczyna się Twoja lepsza wersja.
+                    </p>
+                </div>
+
+                <div class="about-cards-grid">
+                    
+                    <!-- Szklana Karta z Wyobrażeniem Efektów -->
+                    <div class="results-box glass-card">
+                        <h3 class="results-title">Wyobraź sobie siebie już za kilka tygodni. Twoje ciało jest:</h3>
+                        <ul class="results-list">
+                            <li>
+                                <div class="custom-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24">
+                                        <path d="M8 8.5v7"/>
+                                        <path d="M16 8.5v7"/>
+                                        <path d="M6 10.5h2v3H6"/>
+                                        <path d="M16 10.5h2v3h-2"/>
+                                        <path d="M10 12h4"/>
+                                        <path d="M12 6v12"/>
+                                    </svg>
+                                </div>
+                                <span>Wysmuklone i zdecydowanie silniejsze </span>
+                            </li>
+                            <li>
+                                <div class="custom-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24">
+                                        <path d="M9 4.5v7"/>
+                                        <path d="M15 4.5v7"/>
+                                        <path d="M9 11.5l-3 7"/>
+                                        <path d="M15 11.5l3 7"/>
+                                        <path d="M9 11.5h6"/>
+                                        <path d="M12 6.5v5"/>
+                                    </svg>
+                                </div>
+                                <span>Widodcznie szczuplejsze </span>
+                            </li>
+                            <li>
+                                <div class="custom-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24">
+                                        <path d="M7 7c1.4-1.8 3.2-2.8 5-2.8S15.6 5.2 17 7"/>
+                                        <path d="M7 10c1.5 1.4 3 2.1 5 2.1s3.5-.7 5-2.1"/>
+                                        <path d="M7 14c1.5 1.9 3.2 2.9 5 2.9s3.5-1 5-2.9"/>
+                                        <path d="M12 4.5v15"/>
+                                    </svg>
+                                </div>
+                                <span>Nawet -6 cm mniejsze w obwodach</span>
+                            </li>
+                            <li>
+                                <div class="custom-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24">
+                                        <path d="M7 9.5c1.5-2 3.5-3 5-3s3.5 1 5 3"/>
+                                        <path d="M8.5 9.5v5.5"/>
+                                        <path d="M15.5 9.5v5.5"/>
+                                        <path d="M10 8.5l-2.5 7"/>
+                                        <path d="M14 8.5l2.5 7"/>
+                                        <path d="M12 8.5v11"/>
+                                    </svg>
+                                </div>
+                                <span>Pięknie zarysowane, plecy i smukłe ramiona</span>
+                            </li>
+                            <li>
+                                <div class="custom-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24">
+                                        <path d="M6 7.5a2.5 2.5 0 0 1 2.5-2.5h7A2.5 2.5 0 0 1 18 7.5v9a2.5 2.5 0 0 1-2.5 2.5h-7A2.5 2.5 0 0 1 6 16.5v-9z"/>
+                                        <path d="M8.5 7.5h7"/>
+                                        <path d="M9 12h6"/>
+                                        <path d="M10.5 16.5h3"/>
+                                        <path d="M12 9.5v7"/>
+                                    </svg>
+                                </div>
+                                <span>Kilka rozmiarów mniejsze (wkońcu nałożysz wymażone ciuchy)</span>
+                            </li>
+                            <li>
+                                <div class="custom-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24">
+                                        <path d="M13 3.5l-3 8.5h4L11 20.5l7-10h-4l2-7z"/>
+                                        <path d="M9 12h2"/>
+                                    </svg>
+                                </div>
+                                <span>Jędrniejsze i bardziej elastyczne (efekt podniesionych pośladków)</span>
+                            </li>
+                            <li>
+                                <div class="custom-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24">
+                                        <path d="M5 16.5l2.2-9.5 4.3 5.2 4.3-5.2 2.2 9.5"/>
+                                        <path d="M7 17.5h10"/>
+                                        <path d="M9.5 9.5h5"/>
+                                        <path d="M12 4.5v7"/>
+                                    </svg>
+                                </div>
+                                <span>Wyprostowane i zyska pewną postawę</span>
+                            </li>
+                            <li>
+                                <div class="custom-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24">
+                                        <path d="M12 3.5l2.2 4.4 4.8.7-3.5 3.4.8 4.8-4.3-2.2-4.3 2.2.8-4.8L5 8.6l4.8-.7L12 3.5z"/>
+                                    </svg>
+                                </div>
+                                <span>Sexowne i bez kompleksów!</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                </div>
+
+                <!-- Highlight Box removed per request -->
+
+                                    <div class="comparison-header">
+                                        <h2 class="comparison-hero">Pomogłam już <span class="pink-mark">ponad 258+ Kobietom</span> odzyskać sylwetkę i pewność siebie 👇</h2>
+                                    </div>
+                                    <h2 class="comparison-hero-sub"><span class="icon-fire">🔥</span>Efekty przed i po kobiet 40+</h2>
+
+                </div>
+
+                <!-- BEFORE/AFTER CAROUSEL -->
+                <section class="ba-carousel reveal" aria-label="Przed i po">
+                    <div class="carousel-wrap">
+                        <div class="carousel-track" id="baTrack">
+                            <div class="carousel-item">
+                                <img src="https://i.imgur.com/25f1xEi.jpg" referrerpolicy="no-referrer" alt="Przed po 1">
+                                <div class="carousel-caption">
+                                    <strong>Anna, 47 lat</strong>
+                                    <p>„Efekty mówią same za siebie. Dzięki temu programowi po wielu nieudanych próbach, w końcu udało mi się odzyskać swoje ciało, o którym zawsze marzyłam... to nie jest tylko trening, a zmiana życia na lepsze. Dziękuję Aniu!”</p>
+                                </div>
+                            </div>
+                            <div class="carousel-item">
+                                <img src="https://i.imgur.com/64qrhL7.jpg" referrerpolicy="no-referrer" alt="Przed po 2">
+                                <div class="carousel-caption">
+                                    <strong>Magda, 44 lat</strong>
+                                    <p>„Nareszcie znalazłam trening który jest w 100% dopasowany do mnie, intensywność, tempo i ćwiczenia są idealnie zgrane. Pierwsze efekty zauważyłam po 14-dniach. Wystarczyło tylko konsekwentnie ćwiczyć zgodnie z planem.”</p>
+                                </div>
+                            </div>
+                            <div class="carousel-item">
+                                <img src="https://i.imgur.com/wXYOvhr.jpg" referrerpolicy="no-referrer" alt="Przed po 3">
+                                <div class="carousel-caption">
+                                    <strong>Beata, 51 lat</strong>
+                                    <p>„Nie spodziewałam się, że takie krótkie ćwiczenia mogą dać takie rezultaty. Nigdy nie byłam fanką aktywności fizycznej, a ten program zmienił moje podejście i teraz trening jest niodłączną częścią każdego mojego dnia.”</p>
+                                </div>
+                            </div>
+                            <div class="carousel-item">
+                                <img src="https://i.imgur.com/MFRVten.jpg" referrerpolicy="no-referrer" alt="Przed po 4">
+                                <div class="carousel-caption">
+                                    <strong>Kasia, 49 lat</strong>
+                                    <p>„W końcu ktoś mnie przekonał że można ! Program jest przemyślany, a efekty są spektakularne. Na co dzień mam więcej energii i większą pewność siebie, a sam trening sprawia mi przyjemność.”</p>
+                                </div>
+                            </div>
+                            <div class="carousel-item">
+                                <img src="https://i.imgur.com/9DhHybZ.jpg" referrerpolicy="no-referrer" alt="Przed po 5">
+                                <div class="carousel-caption">
+                                    <strong>Renata, 53 lat</strong>
+                                    <p>„Wstyd się przyznać, ale byłam totalnym kanapowcem. Nawet nigdy nie mogłam wyobrazić siebie ćwiczącej... a teraz wiem że 15 min dziennie to wystarczająco, aby skutecznie spalać tłuszcz, nie poświęcając kilku godzin w ciągu dnia na ciężki wysiłek.”</p>
+                                </div>
+                            </div>
+                            <div class="carousel-item">
+                                <img src="https://i.imgur.com/C1XDnqD.jpg" referrerpolicy="no-referrer" alt="Przed po 6">
+                                <div class="carousel-caption">
+                                    <strong>Monika, 42 lat</strong>
+                                    <p>„Moja sylwetka od zawsze się mi podobała, jednak na te wakacje chciałam ją trochę podkręcić i mocniej wymodelować kształty, jak widać ten 15 min trening zdziałał cuda.”</p>
+                                </div>
+                            </div>
+                            <div class="carousel-item">
+                                <img src="https://i.imgur.com/tMaOW3G.jpg" referrerpolicy="no-referrer" alt="Przed po 7">
+                                <div class="carousel-caption">
+                                    <strong>Joanna, 41 lat</strong>
+                                    <p>„Moja praca zawodowa nie pozwala mi na poświęcenia kilku godzin na siłowni w ciągu dnia, nie chodziło mi tylko o wygląd, ale też o to, żebym poczuła się lepiej i pewniej. 15 minut dziennie naprawdę wystarcza i każdy może je wdrożyć w ciągu dnia.”</p>
+                                </div>
+                            </div>
+                            <div class="carousel-item">
+                                <img src="https://i.imgur.com/97H3I6R.jpg" referrerpolicy="no-referrer" alt="Przed po 8">
+                                <div class="carousel-caption">
+                                    <strong>Elżbieta, 54 lat</strong>
+                                    <p>„Ten program naprawdę jest przemyślany i dopasowany dla osób, które nie mają czasu na trening, a chcą odmienić swoją sylwetkę. Ćwiczenia aktywują całe ciało, co wpłynęło na poprawę mojej mobilności i samopoczucia (w końcu nie boli mnie tak często głowa).”</p>
+                                </div>
+                            </div>
+                            <div class="carousel-item">
+                                <img src="https://i.imgur.com/Gt6ke4A.jpg" referrerpolicy="no-referrer" alt="Przed po 9">
+                                <div class="carousel-caption">
+                                    <strong>Weronika, 44 lata</strong>
+                                    <p>„Najbardziej podobało mi się, że wszystko jest konkretne i czytelne. Efekty przyszły stopniowo, ale wyraźnie i bez frustracji.”</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="carousel-controls">
+                            <button class="carousel-prev" id="baPrev" aria-label="Poprzednie">‹</button>
+                            <button class="carousel-next" id="baNext" aria-label="Następne">›</button>
+                        </div>
+                    </div>
+                </section>
+
+
+                <h2 class="post-carousel-cta">
+                    <span class="post-carousel-kicker">15 minut na dzień</span>
+                    ⏰ Zacznij już dziś swoje 15 minut, które odmieni Twoją sylwetkę
+                </h2>
+
+                <div class="post-carousel-timer" aria-label="Zegar aktywności">
+                    <div class="timer-face" aria-hidden="true">
+                        <div class="timer-hand"></div>
+                        <span class="timer-mark" style="--angle: 0deg;"></span>
+                        <span class="timer-mark" style="--angle: 30deg;"></span>
+                        <span class="timer-mark" style="--angle: 60deg;"></span>
+                        <span class="timer-mark" style="--angle: 90deg;"></span>
+                        <span class="timer-mark" style="--angle: 120deg;"></span>
+                        <span class="timer-mark" style="--angle: 150deg;"></span>
+                        <span class="timer-mark" style="--angle: 180deg;"></span>
+                        <span class="timer-mark" style="--angle: 210deg;"></span>
+                        <span class="timer-mark" style="--angle: 240deg;"></span>
+                        <span class="timer-mark" style="--angle: 270deg;"></span>
+                        <span class="timer-mark" style="--angle: 300deg;"></span>
+                        <span class="timer-mark" style="--angle: 330deg;"></span>
+                    </div>
+                </div>
+
+                <div class="about-video reveal">
+                    <video autoplay muted loop playsinline preload="auto" controls crossorigin="anonymous">
+                        <source src="images/2jx9e0v.mp4" type="video/mp4">
+                        <source src="https://i.imgur.com/2jx9e0v.mp4" type="video/mp4">
+                        Twoja przeglądarka nie wspiera tagu wideo. Jeśli wideo się nie odtwarza automatycznie, użyj przycisku odtwarzania.
+                    </video>
+                </div>
+
+                <!-- Nowa sekcja: Każdego dnia stoisz przed wyborem -->
+                <section class="daily-choice reveal">
+                    <div class="card">
+                        <div class="text">
+                            <h3>Każdego dnia stoisz przed wyborem:</h3>
+                            <p>Zostajesz w tym samym miejscu, w którym jesteś teraz — <span class="highlight">podzielasz te same nawyki</span>, <span class="highlight">brak odpowiedniej dawki ruchu</span> i <span class="highlight">nie masz systemu</span>, który naprawdę pomoże Ci osiągnąć lepszą sylwetkę i zdrowie.</p>
+
+                            <div class="choice-divider"><span>ALBO</span></div>
+
+                            <p>Zaczynasz działać i wybierasz <span class="highlight accent">lepszą wersję siebie</span>, z której będziesz <span class="highlight accent">naprawdę dumna</span>.</p>
+                        </div>
+                        <div class="photo">
+                            <img src="https://i.imgur.com/GG15GXG.jpg" referrerpolicy="no-referrer" alt="Wybierz lepszą wersję siebie">
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </section>
+
+        <!-- SEKCJA PROBLEM: ZMIANY PO 25 I 40 ROKU ŻYCIA (PRZENIESIONA) -->
+        <section id="problem" class="reveal">
+            <div class="container">
+                
+                <div class="section-header">
+                    <h2><span style="background: linear-gradient(180deg, transparent 60%, rgba(245, 203, 220, 0.85) 60%); padding: 0 0.15em;">Dlaczego tradycyjne metody przestają działać po 40-tce?</span></h2>
+                    <p class="section-desc">
+                        Czas płynie, a Twoje ciało zaczyna zgłaszać inne potrzeby. Próba trenowania tak samo jak w wieku 20 lat często prowadzi do frustracji i braku jakichkolwiek efektów.
+                    </p>
+                </div>
+
+                <!-- Karty z problemami -->
+                <div class="problem-intro-cards">
+                    
+                    <div class="problem-card">
+                        <div class="custom-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M4.5 13.5a7.5 7.5 0 1 1 15 0"/>
+                                <path d="M12 11.5V7"/>
+                                <path d="M12 13.5l3.5 3.5"/>
+                                <path d="M12 13.5l-2.8 3.5"/>
+                                <path d="M9.5 5.5c1.3 1.2 2.2 2.7 2.5 4.5"/>
+                            </svg>
+                        </div>
+                        <h4 class="problem-card-title">Spadek metabolizmu</h4>
+                        <p class="problem-card-desc">Po 25. roku życia podstawowa przemiana materii (BMR) spada o 1-2% na dekadę. Organizm naturalnie spala mniej kalorii w spoczynku.</p>
+                    </div>
+
+                    <div class="problem-card">
+                        <div class="custom-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M7 5.5h10a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2z"/>
+                                <path d="M9 9h6"/>
+                                <path d="M9 12h6"/>
+                                <path d="M9 15h4"/>
+                                <path d="M12 5.5v13"/>
+                            </svg>
+                        </div>
+                        <h4 class="problem-card-title">Utrata masy mięśniowej</h4>
+                        <p class="problem-card-desc">Bez treningu oporowego ubywa tkanki mięśniowej. Mniej mięśni to jeszcze wolniejsza przemiana materii i tłuszcz odkładający się na brzuchu i biodrach.</p>
+                    </div>
+
+                    <div class="problem-card">
+                        <div class="custom-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M4 16.5h16"/>
+                                <path d="M5.5 14.5l3.5-4 3 3 7-9"/>
+                                <path d="M17.5 4.5h2v2"/>
+                                <path d="M8 18.5h8"/>
+                            </svg>
+                        </div>
+                        <h4 class="problem-card-title">Mniej kolagenu</h4>
+                        <p class="problem-card-desc">Produkcja kolagenu i elastyny gwałtownie spada. Skóra traci swoją dawną jędrność, sprężystość i blask.</p>
+                    </div>
+
+                    <div class="problem-card">
+                        <div class="custom-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M8 5.5c2.5 0 3.5 2 3.5 4s-1 4-3.5 4c-2.5 0-3.5-2-3.5-4s1-4 3.5-4z"/>
+                                <path d="M16 5.5c-2.5 0-3.5 2-3.5 4s1 4 3.5 4c2.5 0 3.5-2 3.5-4s-1-4-3.5-4z"/>
+                                <path d="M8 18.5c2.5 0 3.5-2 3.5-4s-1-4-3.5-4c-2.5 0-3.5 2-3.5 4s1 4 3.5 4z"/>
+                                <path d="M16 18.5c-2.5 0-3.5-2-3.5-4s1-4 3.5-4c2.5 0 3.5 2 3.5 4s-1 4-3.5 4z"/>
+                            </svg>
+                        </div>
+                        <h4 class="problem-card-title">Wahania hormonalne</h4>
+                        <p class="problem-card-desc">Estrogeny i progesteron ulegają wahaniom. Powoduje to chroniczne zmęczenie, oporność na odchudzanie i tendencję do zatrzymywania wody.</p>
+                    </div>
+
+                </div>
+
+                <!-- Karta Maskowania Problemów -->
+                <div class="mask-section reveal">
+                    <span class="mask-badge">Błędne koło</span>
+                    <h3 class="mask-title">Wiele kobiet próbuje maskować ten problem…</h3>
+                    <p>BRAKIEM CZASU I SZUKANIEM WYMÓWEK. Oszukując przede wszystkim same siebie…</p>
+                    <p>A przecież na co dzień zmagają się z…</p>
+                    
+                    <div class="symptoms-grid">
+                        <div class="symptom-item">
+                            <span class="symptom-bullet">🔴</span> Chronicznym zmęczeniem i brakiem energii do życia,
+                        </div>
+                        <div class="symptom-item">
+                            <span class="symptom-bullet">🔴</span> Poczuciem ciężkości i brakiem pewności siebie,
+                        </div>
+                        <div class="symptom-item">
+                            <span class="symptom-bullet">🔴</span> Ciągłym bólem oraz sztywnością mięśni i stawów.
+                        </div>
+                    </div>
+
+                    <p style="font-weight: 600; margin-top: 1.5rem; color: var(--color-charcoal);">
+                        Choć stwarzasz pozory, że wszystko jest w porządku — prędzej czy później odczujesz tego konsekwencje… I zrozumiesz, że ten czas można było wykorzystać zupełnie inaczej.
+                    </p>
+                    <p style="font-weight: 700; margin-top: 1rem; color: var(--color-charcoal);">I jak?</p>
+                    <p style="font-weight: 700; margin-top: 0.25rem; color: var(--color-charcoal);">Masz teraz 15 minut, czy nadal wolisz odkładać siebie na później…</p>
+                </div>
+
+                <!-- Finałowy Pitch przed zapisem -->
+                <div class="solution-pitch reveal">
+                    <h3>Weź sprawy w swoje ręce — na własnych warunkach.</h3>
+                    <p>
+                        Nie musisz być więźniem swojego odbicia w lustrze. Pokażę Ci metodę, która uderza bezpośrednio w źródło Twoich problemów. Dokładnie tak, jak zrobiłam to ja i setki kobiet, które ze mną współpracowały.
+                    </p>
+                    <a href="https://aniacendrzak.elms.pl/s/odzyskaj-cialo-po-40.html" class="btn btn-primary" target="_blank" rel="noopener noreferrer">CHCĘ ZACZĄĆ PIERWSZE 15 MIN TERAZ !</a>
+                </div>
+
+                <section class="offer-section reveal" aria-label="Oferta programu">
+                    <div class="sub-heading">NAJLEPSZA INWESTYCJA W SIEBIE</div>
+                    <h2 class="main-title">Zacznij Swoje 15 min Już Dzisiaj</h2>
+                    <p class="sub-title">Dostęp do pełnej, praktycznej wiedzy zawartej w 10 modułach.</p>
+
+                    <div class="pricing-card">
+                        <div class="save-badge">ZAOSZCZĘDŹ 50%</div>
+
+                        <h3 class="card-title">Odzyskaj Ciało po 40-tce<br><span style="font-weight:800; display:block; margin-top:0.2rem;">15 min/dziennie</span></h3>
+                        <div class="card-subtitle">Cyfrowy Program Treningowy Wideo</div>
+
+                        <div class="price-container">
+                            <span class="old-price">197 zł</span>
+                            <span class="current-price">97 zł</span>
+                            <span class="promo-tag">Cena Promocyjna</span>
+                        </div>
+
+                        <ul class="features-list">
+                            <li>
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 20.25h12A2.25 2.25 0 0020.25 18V6A2.25 2.25 0 0018 3.75H6A2.25 2.25 0 003.75 6v12A2.25 2.25 0 006 20.25z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 15l5.25-3-5.25-3v6z" />
+                                </svg>
+                                10 modułów wideo z instruktażem krok po kroku
+                            </li>
+                            <li>
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385c.116.488-.41.868-.836.617l-4.71-2.774a.563.563 0 00-.57 0l-4.71 2.774c-.426.251-.952-.129-.836-.617l1.285-5.385a.563.563 0 00-.182-.557l-4.204-3.602c-.38-.325-.178-.948.32-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z" />
+                                </svg>
+                                Dostęp do zamkniętej platformy szkoleniowej
+                            </li>
+                            <li>
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 1.5H8.25A2.25 2.25 0 006 3.75v16.5a2.25 2.25 0 002.25 2.25h7.5A2.25 2.25 0 0018 20.25V3.75a2.25 2.25 0 00-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3m-3 18.75h3" />
+                                </svg>
+                                Odtwarzanie na telefonie, tablecie, komputerze
+                            </li>
+                            <li>
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M18.364 5.636a9 9 0 010 12.728m0 0l-3.536-3.536m3.536 3.536L14.828 14.828m-4.242 0L7.05 18.364a9 9 0 010-12.728m0 0l3.536 3.536M7.05 5.636l3.536 3.536" />
+                                </svg>
+                                Dożywotni, nielimitowany dostęp do nagrań
+                            </li>
+                        </ul>
+
+                        <a href="https://aniacendrzak.elms.pl/s/odzyskaj-cialo-po-40.html" class="cta-button" target="_blank" rel="noopener noreferrer">KUPUJĘ DOSTĘP DO PROGRAMU!</a>
+
+                        <div class="card-footer-text">
+                            To znacznie mniej niż drogie kosmetyki czy pojedyncze zabiegi!
+                            <span>PŁACISZ RAZ, TRENUJESZ CAŁY CZAS!</span>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </section>
+
+        <!-- SEKCJA O MNIE & HISTORIA AUTORKI -->
+        <section id="story" class="reveal">
+            <div class="container">
+                <div class="story-layout">
+                    
+                    <!-- Zdjęcie Metamorfozy / Placeholder z lewej -->
+                    <div>
+                        <h2 style="text-align:left; font-size: 1.6rem; margin-bottom:1.5rem;">Moja sylwetka w wieku 48 lat 👇</h2>
+                        <div class="metamorphosis-card metamorphosis-only-photo">
+                            <div class="metamorphosis-placeholder metamorphosis-only-photo">
+                                <div class="metamorphosis-media">
+                                    <img src="https://i.imgur.com/ArTkvsb.jpg" alt="Moja sylwetka w wieku 48 lat" referrerpolicy="no-referrer">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Historia po prawej (Skrócona i Udoskonalona marketingowo) -->
+                    <div class="story-text-container">
+                        <p class="story-lead-quote">
+                            "Mam 48 lat i jeszcze nigdy w życiu nie miałam tak płaskiego brzucha, ujędrnionych ud i bioder. Zrobiłam to bez godzin spędzonych na siłowni czy wycieńczających ćwiczeń."
+                        </p>
+
+                        <!-- Pionowa Oś Osiągnięć / Historia -->
+                        <div class="timeline">
+                            
+                            <div class="timeline-item">
+                                <h4 class="timeline-title">Zaczęło się od kartki dziecka</h4>
+                                <p class="timeline-text">
+                                    Mając 10 lat, marzyłam o szpagacie, ale uczyłam się w dwóch szkołach jednocześnie. Zapisałam na kartce: <em>„Kiedy będę miała 25 lat, będę regularnie ćwiczyć i dbać o swoje ciało”</em>. Kartka zniknęła na lata, ale moje przeznaczenie cierpliwie czekało.
+                                </p>
+                            </div>
+
+                            <div class="timeline-item">
+                                <h4 class="timeline-title">Zderzenie z macierzyństwem i trening w garażu</h4>
+                                <p class="timeline-text">
+                                    Po urodzeniu córki moje ciało diametralnie się zmieniło. Nie czułam się sobą. Wtedy mąż pokazał mi podstawy treningu siłowego w naszym garażu. Ćwiczyłam świadomie, uczyłam się odżywiać i po raz pierwszy poczułam, że mam realny wpływ na to, jak wyglądam i jak się czuję.
+                                </p>
+                            </div>
+
+                            <div class="timeline-item">
+                                <h4 class="timeline-title">Wielka zmiana i życiowy restart</h4>
+                                <p class="timeline-text">
+                                    Z wykształcenia jestem magistrem ekonomii i projektantką odzieży. Przez ponad dekadę prowadziłam firmę, ale serce ciągnęło mnie do pracy z ruchem. Podjęłam odważną decyzję. Wybrałam pasję zamiast pozornego bezpieczeństwa: przyszedł rozwód, zamknięcie biznesu i start od zera.
+                                </p>
+                            </div>
+
+                            <div class="timeline-item">
+                                <h4 class="timeline-title">Kontuzja, która otworzyła mi oczy</h4>
+                                <p class="timeline-text">
+                                    W 2020 roku zerwałam ścięgno Achillesa. Dla aktywnej trenerki to był paraliżujący cios. Wtedy, podczas długiej rehabilitacji, odkryłam Pilates. Zrozumiałam, że trening to nie tylko spalanie kalorii – to przede wszystkim jakość ruchu, stabilizacja głęboka i świadoma współpraca z własnym ciałem.
+                                </p>
+                            </div>
+
+                            <div class="timeline-item">
+                                <h4 class="timeline-title">Dzisiaj na Teneryfie</h4>
+                                <p class="timeline-text">
+                                    Pracuję na Teneryfie jako certyfikowana trenerka personalna, instruktorka Pilatesu i jogi. Obserwuję kobiety z całego świata i widzę jedno: po 40-tce regeneracja i gospodarka hormonalna działają inaczej. Nie potrzebujesz rewolucji i godzin na siłowni. Potrzebujesz systemu, który bez problemu wpleciesz w swój napięty grafik. Wystarczy zaledwie 15 minut dziennie, by odzyskać siebie na nowo.
+                                </p>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section class="cert-carousel reveal" aria-label="Certyfikaty programu">
+            <div class="cert-header">
+                <span class="eyebrow">Certyfikaty</span>
+                <h3>Profesjonalne kwalifikacje i uznanie w branży</h3>
+            </div>
+            <div class="carousel-wrap">
+                <div class="carousel-track" id="certTrack">
+                    <div class="cert-item"><img loading="lazy" src="https://i.imgur.com/kB66Pm6.jpg" referrerpolicy="no-referrer" alt="Certyfikat 1"></div>
+                    <div class="cert-item"><img loading="lazy" src="https://i.imgur.com/7AetONY.jpg" referrerpolicy="no-referrer" alt="Certyfikat 2"></div>
+                    <div class="cert-item"><img loading="lazy" src="https://i.imgur.com/cpipwTs.jpg" referrerpolicy="no-referrer" alt="Certyfikat 4"></div>
+                    <div class="cert-item"><img loading="lazy" src="https://i.imgur.com/XvbGdES.jpg" referrerpolicy="no-referrer" alt="Certyfikat 5"></div>
+                    <div class="cert-item"><img loading="lazy" src="https://i.imgur.com/2OahFCO.jpg" referrerpolicy="no-referrer" alt="Certyfikat 6"></div>
+                    <div class="cert-item"><img loading="lazy" src="https://i.imgur.com/aP8fh1K.jpg" referrerpolicy="no-referrer" alt="Certyfikat 7"></div>
+                    <div class="cert-item"><img loading="lazy" src="https://i.imgur.com/DixXZSS.jpg" referrerpolicy="no-referrer" alt="Certyfikat 8"></div>
+                    <div class="cert-item"><img loading="lazy" src="https://i.imgur.com/YldS0MZ.jpg" referrerpolicy="no-referrer" alt="Certyfikat 9"></div>
+                    <div class="cert-item"><img loading="lazy" src="https://i.imgur.com/UHdPmbv.jpg" referrerpolicy="no-referrer" alt="Certyfikat 10"></div>
+                    <div class="cert-item"><img loading="lazy" src="https://i.imgur.com/LcNUlnQ.jpg" referrerpolicy="no-referrer" alt="Certyfikat 11"></div>
+                    <div class="cert-item"><img loading="lazy" src="https://i.imgur.com/KxoPu4a.jpg" referrerpolicy="no-referrer" alt="Certyfikat 12"></div>
+                </div>
+                <div class="carousel-controls">
+                    <button class="carousel-prev" id="certPrev" aria-label="Poprzednie certyfikaty">‹</button>
+                    <button class="carousel-next" id="certNext" aria-label="Następne certyfikaty">›</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="faq-section reveal" aria-label="Najczęściej zadawane pytania">
+            <div class="container faq-wrap">
+                <div class="faq-header">
+                    <h2>Często Zadawane Pytania</h2>
+                </div>
+
+                <div class="faq-accordion">
+                    <div class="faq-item active">
+                        <button class="faq-question" type="button" aria-expanded="true">
+                            <span>Czy 15 minut dziennie naprawdę wystarczy?</span>
+                            <span class="faq-toggle">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Tak! Program został zaprojektowany z myślą o dojrzałych kobietach, aby przynosić maksymalne efekty w krótkim czasie. Ćwiczenia działają synergicznie — pobudzają metabolizm, wzmacniają mięśnie i stymulują układ limfatyczny bez przeciążania stawów i nadmiernego podnoszenia poziomu kortyzolu.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question" type="button" aria-expanded="false">
+                            <span>Po jakim czasie zobaczę efekty?</span>
+                            <span class="faq-toggle">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Pierwsze zmiany — takie jak przypływ energii, mniejsze uczucie ciężkości i poprawa ujędrnienia ciała — zauważysz już po 7–14 dniach. Długofalowe rezultaty (smuklejsza sylwetka, sprawniejsze ciało i lepsza postawa) przyjdą po 2–3 tygodniach regularnych treningów.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question" type="button" aria-expanded="false">
+                            <span>Mam problemy z kolanami / kręgosłupem – czy poradzę sobie z tymi ćwiczeniami?</span>
+                            <span class="faq-toggle">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Tak. Program nie zawiera dynamicznych wyskoków, obciążających skoków ani skomplikowanych ewolucji. Wszystkie ruchy są płynne, bezpieczne i skupiają się na wzmacnianiu mięśni głębokich oraz stabilizacji, co często wręcz przynosi ulgę zmęczonym stawom i plecom.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question" type="button" aria-expanded="false">
+                            <span>Czy muszę mieć specjalny sprzęt do ćwiczeń?</span>
+                            <span class="faq-toggle">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Nie. Do wykonania treningów nie potrzebujesz żadnego drogiego sprzętu ani karnetu na siłownię. Wystarczą wygodny strój, trochę miejsca na podłodze (lub mata do ćwiczeń) i 15 minut wolnego czasu w ciągu dnia.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question" type="button" aria-expanded="false">
+                            <span>Czy te ćwiczenia pomogą mi, jeśli moje hormony i metabolizm zwolniły po 40-tce?</span>
+                            <span class="faq-toggle">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Jak najbardziej. Krótkie, 15-minutowe sesje o odpowiedniej strukturze doskonale stymulują tkankę mięśniową i wrażliwość na insulinę, nie podnosząc przy tym nadmiernie poziomu kortyzolu (hormonu stresu). Dzięki temu pomagają ujędrnić ciało i rozruszać metabolizm w zgodzie z hormonami dojrzałej kobiety.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question" type="button" aria-expanded="false">
+                            <span>Czy poradzę sobie, jeśli dawno nie ćwiczyłam lub mam słabą kondycję?</span>
+                            <span class="faq-toggle">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Absolutnie! Program jest dopasowany do potrzeb kobiet po 40. roku życia — w tym osób, które wracają do aktywności po długiej przerwie. Wszystkie ruchy są bezpieczne, proste do powtórzenia i pokazane krok po kroku.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question" type="button" aria-expanded="false">
+                            <span>Jak długo mam dostęp do programu?</span>
+                            <span class="faq-toggle">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Płacisz tylko raz i otrzymujesz dożywotni, nieograniczony dostęp. Możesz wracać do nagrań wideo na telefonie, tablecie lub komputerze w dowolnym miejscu i o każdej porze.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question" type="button" aria-expanded="false">
+                            <span>Co jeśli nie będę miała czasu codziennie?</span>
+                            <span class="faq-toggle">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Najlepsze rezultaty daje regularność, ale jeśli wygospodarujesz 15 minut 3–4 razy w tygodniu, również zobaczysz i poczujesz różnicę. Pamiętaj: lepiej wykonać krótki trening niż żaden!</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question" type="button" aria-expanded="false">
+                            <span>Jak wygląda kwestia zwrotu i gwarancji?</span>
+                            <span class="faq-toggle">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Twój zakup jest w 100% chroniony. Przez 14 dni od zakupu masz pełne prawo do rezygnacji. Wystarczy wysłać do nas wiadomość e-mail, aby otrzymać natychmiastowy zwrot wpłaty.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <section class="choice-final-section reveal" aria-label="Wybór i decyzja">
+        <div class="container">
+            <div class="choice-final-header">
+                <span class="choice-final-kicker">Wybor należy do Ciebie, kochana</span>
+                <h2>Dwie ścieżki — Twój wybór</h2>
+            </div>
+
+            <div class="choice-final-grid">
+                <div class="choice-path choice-path-red">
+                    <span class="choice-path-tag">Ścieżka 1</span>
+                    <p>Możesz budzić się każdego dnia w tym samym stanie bez motywacji, planu i celu.</p>
+                </div>
+
+                <div class="choice-path choice-path-green">
+                    <span class="choice-path-tag">Ścieżka 2</span>
+                    <p>Możesz już teraz zacząć swoje pierwsze 15 min i zacząć pracę nad lepszą wersją siebie.</p>
+                </div>
+            </div>
+
+            <div style="text-align:center; margin-top: 2rem;">
+                <a href="https://aniacendrzak.elms.pl/s/odzyskaj-cialo-po-40.html" class="btn btn-primary" target="_blank" rel="noopener noreferrer" style="max-width: 540px; display:inline-block;">ZACZYNAM JUŻ DZISIAJ INACZEJ</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Poland - Anna Cendrzak. Wszelkie prawa zastrzeżone.</p>
+            <p>Strona stworzona w oparciu o autorski program "Trening 15 min dziennie = Odzyskaj swoją sylwetkę 40+".</p>
+            <div class="footer-links">
+                <a href="https://www.instagram.com/aniacendrzak/" target="_blank" rel="noopener noreferrer">Instagram</a>
+                <a href="https://www.facebook.com/anna.cendrzak/" target="_blank" rel="noopener noreferrer">Facebook</a>
+                <a href="#hero">Góra strony</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- TOAST POWIADOMIENIE (SUCCESS STATE) -->
+    <div id="success-toast" class="toast">
+        <span class="toast-icon">✨</span>
+        <span id="toast-message">Dziękujemy! Pierwszy trening został wysłany na Twój e-mail!</span>
+    </div>
+
+    <div id="live-activity-popup" class="live-activity-popup" aria-live="polite" role="status">
+        <span class="live-activity-icon">✨</span>
+        <div class="live-activity-text">
+            <strong id="live-activity-name">Kasia</strong> z <span id="live-activity-city">Gorzowa</span> właśnie teraz zaczęła swoje pierwsze 15 min
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // Efekt zmiany wyglądu paska nawigacji przy scrollowaniu
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('main-header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Animacje ujawniania elementów przy przewijaniu (Intersection Observer)
+        const revealElements = document.querySelectorAll('.reveal');
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        });
+
+        revealElements.forEach(el => {
+            // Domyślnie dodaj klasę do obserwacji
+            observer.observe(el);
+            // Zapewnienie kompatybilności
+            el.classList.add('reveal');
+        });
+
+        // Obsługa wysyłki formularza Lead Capture
+        function handleFormSubmit(event) {
+            event.preventDefault(); // Powstrzymaj przeładowanie strony
+            
+            const nameInput = document.getElementById('user-name').value;
+            const emailInput = document.getElementById('user-email').value;
+            const toast = document.getElementById('success-toast');
+            const toastMsg = document.getElementById('toast-message');
+            
+            // Prosta walidacja (HTML5 robi większość za nas)
+            if (nameInput && emailInput) {
+                // Symulacja wysyłki danych do systemu CRM/mailingowego
+                console.log(`Zapisano leada: ${nameInput} (${emailInput})`);
+                
+                // Ustaw spersonalizowaną wiadomość w toście
+                toastMsg.innerText = `Dziękujemy ${nameInput}! Link do treningu 15 min wysłaliśmy na ${emailInput}.`;
+                
+                // Pokaż Toast
+                toast.classList.add('show');
+                
+                // Zresetuj formularz
+                document.getElementById('lead-form').reset();
+                
+                // Ukryj Toast po 5 sekundach
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 5000);
+            }
+        }
+
+        // Simple carousel controls for Before/After
+        (function() {
+            const track = document.getElementById('baTrack');
+            const prev = document.getElementById('baPrev');
+            const next = document.getElementById('baNext');
+            if (!track) return;
+
+            function scrollByItem(dir = 1) {
+                const item = track.querySelector('.carousel-item');
+                if (!item) return;
+                const gap = parseInt(getComputedStyle(track).gap) || 16;
+                const move = item.getBoundingClientRect().width + gap;
+                track.scrollBy({ left: move * dir, behavior: 'smooth' });
+            }
+
+            prev && prev.addEventListener('click', () => scrollByItem(-1));
+            next && next.addEventListener('click', () => scrollByItem(1));
+        })();
+
+        // Certificate carousel
+        (function() {
+            const track = document.getElementById('certTrack');
+            const prev = document.getElementById('certPrev');
+            const next = document.getElementById('certNext');
+            if (!track) return;
+
+            function scrollByItem(dir = 1) {
+                const item = track.querySelector('.cert-item');
+                if (!item) return;
+                const gap = parseInt(getComputedStyle(track).gap) || 18;
+                const move = item.getBoundingClientRect().width + gap;
+                track.scrollBy({ left: move * dir, behavior: 'smooth' });
+            }
+
+            prev && prev.addEventListener('click', () => scrollByItem(-1));
+            next && next.addEventListener('click', () => scrollByItem(1));
+        })();
+
+        // Clock hand animation - clockwise rotation
+        (function() {
+            const hand = document.querySelector('.timer-hand');
+            if (!hand) return;
+
+            let angle = 0;
+            setInterval(() => {
+                angle = (angle + 1) % 360;
+                hand.style.transform = `translate(-50%, -100%) rotate(${angle}deg)`;
+            }, 30);
+        })();
+
+        // Rotating activity popup in lower-left corner
+        (function() {
+            const popup = document.getElementById('live-activity-popup');
+            const nameNode = document.getElementById('live-activity-name');
+            const cityNode = document.getElementById('live-activity-city');
+            if (!popup || !nameNode || !cityNode) return;
+
+            const entries = [
+                ['Kasia', 'Gorzowa'],
+                ['Anna', 'Warszawy'],
+                ['Monika', 'Krakowa'],
+                ['Karolina', 'Wrocławia'],
+                ['Magda', 'Poznania'],
+                ['Renata', 'Łodzi'],
+                ['Ewa', 'Gdańska'],
+                ['Zuzanna', 'Białegostoku'],
+                ['Agnieszka', 'Lublina'],
+                ['Marta', 'Szczecin'],
+                ['Joanna', 'Olsztyna'],
+                ['Beata', 'Bytomia'],
+                ['Natalia', 'Zielonej Góry'],
+                ['Iwona', 'Bielska-Białej'],
+                ['Aneta', 'Hajnówki'],
+                ['Monika', 'Radzynia Podlaskiego'],
+                ['Ewelina', 'Chełma'],
+                ['Paulina', 'Skoczowa'],
+                ['Karolina', 'Cieszyna'],
+                ['Anita', 'Kielc'],
+                ['Dominika', 'Katowice']
+            ];
+
+            let index = 0;
+            let popupTimer = null;
+            let audioContext = null;
+            let audioUnlocked = false;
+            let popupVisible = false;
+
+            function unlockAudio() {
+                const AudioCtor = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtor) return;
+
+                if (!audioContext) {
+                    audioContext = new AudioCtor();
+                }
+
+                audioContext.resume().then(() => {
+                    audioUnlocked = true;
+                    if (popupVisible) playNotificationSound();
+                }).catch(() => {});
+            }
+
+            ['touchstart', 'pointerdown', 'keydown'].forEach((eventName) => {
+                document.addEventListener(eventName, unlockAudio, { once: true, passive: true });
+            });
+
+            function playNotificationSound() {
+                const AudioCtor = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtor || !audioUnlocked) return;
+
+                if (!audioContext) {
+                    audioContext = new AudioCtor();
+                }
+
+                const now = audioContext.currentTime;
+                const master = audioContext.createGain();
+                master.gain.value = 0.0001;
+                master.connect(audioContext.destination);
+
+                const tone1 = audioContext.createOscillator();
+                tone1.type = 'triangle';
+                tone1.frequency.setValueAtTime(880, now);
+                tone1.frequency.exponentialRampToValueAtTime(620, now + 0.18);
+
+                const tone2 = audioContext.createOscillator();
+                tone2.type = 'sine';
+                tone2.frequency.setValueAtTime(660, now + 0.09);
+                tone2.frequency.exponentialRampToValueAtTime(520, now + 0.24);
+
+                const gain1 = audioContext.createGain();
+                gain1.gain.setValueAtTime(0.0001, now);
+                gain1.gain.exponentialRampToValueAtTime(0.18, now + 0.02);
+                gain1.gain.exponentialRampToValueAtTime(0.0001, now + 0.28);
+
+                const gain2 = audioContext.createGain();
+                gain2.gain.setValueAtTime(0.0001, now + 0.09);
+                gain2.gain.exponentialRampToValueAtTime(0.16, now + 0.11);
+                gain2.gain.exponentialRampToValueAtTime(0.0001, now + 0.32);
+
+                tone1.connect(gain1).connect(master);
+                tone2.connect(gain2).connect(master);
+
+                tone1.start(now);
+                tone2.start(now + 0.09);
+                tone1.stop(now + 0.3);
+                tone2.stop(now + 0.35);
+
+                if (audioContext.state === 'suspended') {
+                    audioContext.resume();
+                }
+            }
+
+            function showPopup() {
+                const [name, city] = entries[index % entries.length];
+                nameNode.textContent = name;
+                cityNode.textContent = city;
+                popup.classList.remove('show');
+                void popup.offsetWidth;
+                popup.classList.add('show');
+                popupVisible = true;
+                playNotificationSound();
+                index += 1;
+
+                clearTimeout(popupTimer);
+                popupTimer = setTimeout(() => {
+                    popup.classList.remove('show');
+                    popupVisible = false;
+                }, 3500);
+            }
+
+            setTimeout(() => {
+                showPopup();
+                setInterval(showPopup, 20000);
+            }, 10000);
+        })();
+
+        // FAQ accordion
+        (function() {
+            const items = document.querySelectorAll('.faq-item');
+
+            items.forEach((item) => {
+                const button = item.querySelector('.faq-question');
+                if (!button) return;
+
+                button.addEventListener('click', () => {
+                    const isOpen = item.classList.contains('active');
+
+                    items.forEach((faqItem) => {
+                        faqItem.classList.remove('active');
+                        const faqButton = faqItem.querySelector('.faq-question');
+                        if (faqButton) faqButton.setAttribute('aria-expanded', 'false');
+                    });
+
+                    if (!isOpen) {
+                        item.classList.add('active');
+                        button.setAttribute('aria-expanded', 'true');
+                    }
+                });
+            });
+        })();
+    </script>
+</body>
+</html>
